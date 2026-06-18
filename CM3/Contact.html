@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - ChefMealz</title>
+    <link rel="stylesheet" href="style.css">
+<style>
+.msg-box{display:none;padding:12px 16px;border-radius:10px;font-size:13px;font-weight:600;margin-bottom:16px;text-align:center;}
+.msg-ok{background:#dcfce7;border:1px solid #86efac;color:#166534;display:block;}
+.msg-err{background:#fee2e2;border:1px solid #fca5a5;color:#991b1b;display:block;}
+.spinner{display:none;width:18px;height:18px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:spin .6s linear infinite;margin:0 auto;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.contact-submit-btn:disabled{opacity:.7;cursor:not-allowed;}
+.field-err{font-size:11px;color:#ef4444;margin-top:3px;display:none;}
+input.input-error,select.input-error,textarea.input-error{border-color:#ef4444!important;}
+.faq-loading{text-align:center;padding:20px;color:#9ca3af;font-size:14px;}
+</style>
+</head>
+<body>
+<header>
+    <div class="navbar">
+        <a href="Index.html" class="logo"><img src="logo.jpeg" alt="ChefMealz logo"><span>ChefMealz</span></a>
+        <ul class="nav-links">
+            <li><a href="Index.html">Home</a></li>
+            <li><a href="Product.html">Menu</a></li>
+            <li><a href="About.html">About</a></li>
+            <li><a href="Contact.html" class="active">Contact</a></li>
+        </ul>
+        <div class="user-actions">
+            <a href="Login.html" id="nav-login-link">Login</a>
+            <a href="Card.html" class="cart"><span>Cart</span><span class="cart-count">0</span></a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="contact-header">
+        <h1>Get in <span>Touch</span></h1>
+        <p>We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+    </div>
+
+    <div class="contact-layout">
+
+        
+        <div class="contact-info">
+            <h2>How can we help?</h2>
+            <div class="info-item"><div class="info-icon">📍</div><div><h3>Our Location</h3><p>ChefMealz HQ<br>Colombo 03, Sri Lanka</p></div></div>
+            <div class="info-item"><div class="info-icon">📞</div><div><h3>Phone</h3><p>+94 77 123 456<br>Mon–Sun, 8am–10pm</p></div></div>
+            <div class="info-item"><div class="info-icon">📧</div><div><h3>Email</h3><p>hello@chefmealz.lk<br>support@chefmealz.lk</p></div></div>
+            <div class="info-item"><div class="info-icon">🚀</div><div><h3>Delivery Support</h3><p>Track your order live in the app.<br>Avg delivery: 30 minutes.</p></div></div>
+
+            
+            <div class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                <div id="faq-container">
+                    <div class="faq-loading">⏳ Loading FAQs...</div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="contact-form">
+            <h2>Send us a Message</h2>
+            <div id="contact-msg" class="msg-box"></div>
+
+            <div class="form-row" style="margin-bottom:18px;">
+                <div class="form-group">
+                    <label>First Name *</label>
+                    <input type="text" id="c-fname" placeholder="John">
+                    <div class="field-err" id="c-fname-err">First name is required.</div>
+                </div>
+                <div class="form-group">
+                    <label>Last Name *</label>
+                    <input type="text" id="c-lname" placeholder="Doe">
+                    <div class="field-err" id="c-lname-err">Last name is required.</div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Email *</label>
+                <input type="email" id="c-email" placeholder="you@example.com">
+                <div class="field-err" id="c-email-err">Valid email is required.</div>
+            </div>
+            <div class="form-group">
+                <label>Phone</label>
+                <input type="tel" id="c-phone" placeholder="+94 77 123 456">
+            </div>
+            <div class="form-group">
+                <label>Subject</label>
+                <select id="c-subject">
+                    <option>Order Issue</option>
+                    <option>Delivery Problem</option>
+                    <option>Payment Query</option>
+                    <option>Menu Feedback</option>
+                    <option>General Enquiry</option>
+                    <option>Partner with Us</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Message *</label>
+                <textarea id="c-message" placeholder="Describe your query in detail..." rows="5"></textarea>
+                <div class="field-err" id="c-msg-err">Message is required.</div>
+            </div>
+
+            
+            <button class="contact-submit-btn" id="contact-btn" onclick="sendMessage()">
+                <span id="contact-btn-text">Send Message →</span>
+                <div class="spinner" id="contact-spin"></div>
+            </button>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-cotent">
+        <div class="footer-section"><div class="footer-logo">ChefMealz</div><p>Delivering happiness to your doorstep. Fast, fresh, always delicious.</p></div>
+        <div class="footer-section"><h3>Quick Links</h3><ul><li><a href="Index.html">Home</a></li><li><a href="Product.html">Menu</a></li><li><a href="About.html">About Us</a></li><li><a href="Contact.html">Contact</a></li></ul></div>
+        <div class="footer-section"><h3>Legal</h3><ul><li><a href="terms.html">Terms of Service</a></li><li><a href="Privacy.html">Privacy Policy</a></li></ul></div>
+        <div class="footer-section"><h3>Contact Us</h3><ul><li>📧 hello@chefmealz.lk</li><li>📞 +94 77 123 456</li><li>📍 Colombo, Sri Lanka</li></ul></div>
+    </div>
+    <div class="copyright"><p>© 2026 ChefMealz. All rights reserved.</p><p>Made with ❤️ in Sri Lanka</p></div>
+</footer>
+
+<script>
+
+function toggleFaq(el) {
+    var item   = el.parentElement;
+    var isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(function(i) {
+        i.classList.remove('open');
+        var last = i.querySelector('.faq-q span:last-child');
+        if (last) last.textContent = '+';
+    });
+    if (!isOpen) {
+        item.classList.add('open');
+        var last = el.querySelector('span:last-child');
+        if (last) last.textContent = '−';
+    }
+}
+
+
+function loadFaq() {
+    fetch('ajax/get_faq.php')
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+            var container = document.getElementById('faq-container');
+            if (!data.success || !data.faqs.length) {
+                container.innerHTML = '<p style="color:#9ca3af;font-size:14px;">No FAQs available at the moment.</p>';
+                return;
+            }
+            var html = '';
+            data.faqs.forEach(function(f) {
+                html += '<div class="faq-item">' +
+                    '<div class="faq-q" onclick="toggleFaq(this)">' +
+                        '<span>' + escapeHtml(f.question) + '</span><span>+</span>' +
+                    '</div>' +
+                    '<div class="faq-a">' + escapeHtml(f.answer) + '</div>' +
+                '</div>';
+            });
+            container.innerHTML = html;
+        })
+        .catch(function() {
+            
+            document.getElementById('faq-container').innerHTML =
+                '<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>How long does delivery take?</span><span>+</span></div><div class="faq-a">Our average delivery time is 30 minutes.</div></div>' +
+                '<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Do you offer free delivery?</span><span>+</span></div><div class="faq-a">Yes! Free delivery on all orders.</div></div>' +
+                '<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>What payment methods are accepted?</span><span>+</span></div><div class="faq-a">Cash, cards, FriMi and iPay.</div></div>';
+        });
+}
+
+
+function setErr(inputId, errId, show) {
+    var el = document.getElementById(inputId);
+    if (el) el.classList.toggle('input-error', show);
+    var err = document.getElementById(errId);
+    if (err) err.style.display = show ? 'block' : 'none';
+}
+
+function showMsg(id, text, isOk) {
+    var el = document.getElementById(id);
+    el.textContent = text;
+    el.className = 'msg-box ' + (isOk ? 'msg-ok' : 'msg-err');
+}
+
+function escapeHtml(str) {
+    var div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+}
+
+
+function validateContact() {
+    var ok    = true;
+    var fname = document.getElementById('c-fname').value.trim();
+    var lname = document.getElementById('c-lname').value.trim();
+    var email = document.getElementById('c-email').value.trim();
+    var msg   = document.getElementById('c-message').value.trim();
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    setErr('c-fname',   'c-fname-err', fname.length === 0);
+    setErr('c-lname',   'c-lname-err', lname.length === 0);
+    setErr('c-email',   'c-email-err', !emailOk);
+    setErr('c-message', 'c-msg-err',   msg.length === 0);
+
+    if (!fname || !lname || !emailOk || !msg) ok = false;
+    return ok;
+}
+
+
+function sendMessage() {
+    if (!validateContact()) return;
+
+    var btn  = document.getElementById('contact-btn');
+    var txt  = document.getElementById('contact-btn-text');
+    var spin = document.getElementById('contact-spin');
+    btn.disabled = true;
+    txt.style.display = 'none';
+    spin.style.display = 'block';
+
+    var fname   = document.getElementById('c-fname').value.trim();
+    var lname   = document.getElementById('c-lname').value.trim();
+    var formData = new FormData();
+    formData.append('name',    fname + ' ' + lname);
+    formData.append('email',   document.getElementById('c-email').value.trim());
+    formData.append('phone',   document.getElementById('c-phone').value.trim());
+    formData.append('subject', document.getElementById('c-subject').value);
+    formData.append('message', document.getElementById('c-message').value.trim());
+
+    
+    fetch('ajax/save_message.php', { method: 'POST', body: formData })
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+            btn.disabled = false;
+            txt.style.display = 'block';
+            spin.style.display = 'none';
+            if (data.success) {
+                showMsg('contact-msg', '✅ ' + data.message, true);
+                
+                ['c-fname','c-lname','c-email','c-phone','c-message'].forEach(function(id) {
+                    var el = document.getElementById(id);
+                    if (el) el.value = '';
+                });
+            } else {
+                showMsg('contact-msg', '❌ ' + data.message, false);
+            }
+        })
+        .catch(function() {
+            btn.disabled = false;
+            txt.style.display = 'block';
+            spin.style.display = 'none';
+            showMsg('contact-msg', '❌ Connection error. Please make sure WAMP server is running.', false);
+        });
+}
+
+
+(function() {
+    if (localStorage.getItem('cf_user_logged') === '1') {
+        var link = document.getElementById('nav-login-link');
+        if (link) {
+            link.textContent = '👤 ' + (localStorage.getItem('cf_user_name') || 'My Account');
+            link.href = 'Profile.html';
+        }
+    }
+})();
+
+
+window.addEventListener('DOMContentLoaded', loadFaq);
+</script>
+<script src="cart.js"></script>
+</body>
+</html>

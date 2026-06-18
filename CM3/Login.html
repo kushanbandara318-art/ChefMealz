@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Register - ChefMealz</title>
+    <link rel="stylesheet" href="style.css">
+<style>
+.msg-box { display:none; padding:12px 16px; border-radius:10px; font-size:13px;
+    font-weight:600; margin-bottom:16px; text-align:center; }
+.msg-ok  { background:#dcfce7; border:1px solid #86efac; color:#166534; display:block; }
+.msg-err { background:#fee2e2; border:1px solid #fca5a5; color:#991b1b; display:block; }
+.spinner { display:none; width:18px; height:18px; border:2px solid #fff;
+    border-top-color:transparent; border-radius:50%; animation:spin .6s linear infinite; margin:0 auto; }
+@keyframes spin { to { transform:rotate(360deg); } }
+.submit-btn:disabled { opacity:.7; cursor:not-allowed; }
+input.input-error { border-color:#ef4444 !important; }
+.field-err { font-size:11px; color:#ef4444; margin-top:3px; display:none; }
+</style>
+</head>
+<body class="auth-page">
+<header>
+    <div class="navbar">
+        <a href="Index.html" class="logo"><img src="logo.jpeg" alt="ChefMealz logo"><span>ChefMealz</span></a>
+        <ul class="nav-links"><li><a href="Index.html">Home</a></li><li><a href="Product.html">Menu</a></li></ul>
+        <a href="Index.html" style="color:#FF5200;font-size:14px;font-weight:700;">← Back to Home</a>
+    </div>
+</header>
+
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-logo">
+            <img src="logo.jpeg" alt="ChefMealz">
+            <h1>ChefMealz</h1>
+            <p style="font-size:13px;color:#6b7280;margin-top:4px;">Your favourite food, delivered fast 🚀</p>
+        </div>
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('login')">Sign In</button>
+            <button class="tab" onclick="switchTab('register')">Register</button>
+        </div>
+
+        
+        <div id="login" class="panel active">
+            <div id="login-msg" class="msg-box"></div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="l-email" placeholder="you@example.com">
+                <div class="field-err" id="l-email-err">Please enter a valid email.</div>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="l-password" placeholder="••••••••">
+                <div class="field-err" id="l-pass-err">Password is required.</div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-bottom:16px;">
+                <a href="#" style="font-size:12px;color:#FF5200;font-weight:600;">Forgot password?</a>
+            </div>
+            <button class="submit-btn" id="login-btn" onclick="doLogin()">
+                <span id="login-btn-text">Sign In →</span>
+                <div class="spinner" id="login-spin"></div>
+            </button>
+            <div class="switch-text">Don't have an account? <a onclick="switchTab('register')">Register free</a></div>
+        </div>
+
+        
+        <div id="register" class="panel">
+            <div id="reg-msg" class="msg-box"></div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>First Name</label>
+                    <input type="text" id="r-fname" placeholder="John">
+                    <div class="field-err" id="r-fname-err">Required.</div>
+                </div>
+                <div class="form-group">
+                    <label>Last Name</label>
+                    <input type="text" id="r-lname" placeholder="Doe">
+                    <div class="field-err" id="r-lname-err">Required.</div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="r-email" placeholder="you@example.com">
+                <div class="field-err" id="r-email-err">Enter a valid email address.</div>
+            </div>
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="r-phone" placeholder="+94 77 123 456">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="r-password" placeholder="Minimum 6 characters">
+                <div class="field-err" id="r-pass-err">Password must be at least 6 characters.</div>
+            </div>
+            <div class="form-group">
+                <label>Delivery Address</label>
+                <input type="text" id="r-address" placeholder="Your full address">
+            </div>
+            <button class="submit-btn" id="reg-btn" onclick="doRegister()">
+                <span id="reg-btn-text">Create Account →</span>
+                <div class="spinner" id="reg-spin"></div>
+            </button>
+            <div class="switch-text">Already have an account? <a onclick="switchTab('login')">Sign In</a></div>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <div class="copyright" style="padding:20px 5%;"><p>© 2026 ChefMealz. All rights reserved.</p></div>
+</footer>
+
+<script>
+// ── TAB SWITCH ──
+function switchTab(t) {
+    document.querySelectorAll('.tab').forEach((el,i) => el.classList.toggle('active', i===(t==='login'?0:1)));
+    document.querySelectorAll('.panel').forEach(el => el.classList.remove('active'));
+    document.getElementById(t).classList.add('active');
+}
+
+// ── SHOW / HIDE MESSAGE ──
+function showMsg(id, text, isOk) {
+    var el = document.getElementById(id);
+    el.textContent = text;
+    el.className = 'msg-box ' + (isOk ? 'msg-ok' : 'msg-err');
+}
+
+// ── FIELD VALIDATION HELPERS ──
+function setErr(inputId, errId, show) {
+    document.getElementById(inputId).classList.toggle('input-error', show);
+    document.getElementById(errId).style.display = show ? 'block' : 'none';
+}
+
+// ── CLIENT-SIDE VALIDATION: LOGIN ──
+function validateLogin() {
+    var ok = true;
+    var email = document.getElementById('l-email').value.trim();
+    var pass  = document.getElementById('l-password').value;
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    setErr('l-email','l-email-err', !emailOk);
+    setErr('l-password','l-pass-err', pass.length === 0);
+    if (!emailOk || pass.length === 0) ok = false;
+    return ok;
+}
+
+// ── CLIENT-SIDE VALIDATION: REGISTER ──
+function validateRegister() {
+    var ok = true;
+    var fname = document.getElementById('r-fname').value.trim();
+    var lname = document.getElementById('r-lname').value.trim();
+    var email = document.getElementById('r-email').value.trim();
+    var pass  = document.getElementById('r-password').value;
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    setErr('r-fname','r-fname-err', fname.length===0);
+    setErr('r-lname','r-lname-err', lname.length===0);
+    setErr('r-email','r-email-err', !emailOk);
+    setErr('r-password','r-pass-err', pass.length < 6);
+    if (!fname || !lname || !emailOk || pass.length < 6) ok = false;
+    return ok;
+}
+
+// ── AJAX: LOGIN ──
+function doLogin() {
+    if (!validateLogin()) return;
+
+    var btn  = document.getElementById('login-btn');
+    var txt  = document.getElementById('login-btn-text');
+    var spin = document.getElementById('login-spin');
+    btn.disabled = true; txt.style.display='none'; spin.style.display='block';
+
+    var formData = new FormData();
+    formData.append('email',    document.getElementById('l-email').value.trim());
+    formData.append('password', document.getElementById('l-password').value);
+
+    // AJAX call to PHP backend
+    fetch('ajax/login.php', { method:'POST', body:formData })
+        .then(function(res){ return res.json(); })
+        .then(function(data) {
+            btn.disabled=false; txt.style.display='block'; spin.style.display='none';
+            if (data.success) {
+                showMsg('login-msg', '✅ Welcome back, ' + data.name + '! Redirecting...', true);
+                // Store user info in localStorage for front-end use
+                localStorage.setItem('cf_user_name',  data.name);
+                localStorage.setItem('cf_user_id',    data.id);
+                localStorage.setItem('cf_user_email', data.email);
+                localStorage.setItem('cf_user_logged', '1');
+                setTimeout(function(){ window.location.href = data.redirect || 'Profile.html'; }, 1200);
+            } else {
+                showMsg('login-msg', '❌ ' + data.message, false);
+            }
+        })
+        .catch(function() {
+            btn.disabled=false; txt.style.display='block'; spin.style.display='none';
+            showMsg('login-msg', '❌ Connection error. Make sure WAMP is running.', false);
+        });
+}
+
+// ── AJAX: REGISTER ──
+function doRegister() {
+    if (!validateRegister()) return;
+
+    var btn  = document.getElementById('reg-btn');
+    var txt  = document.getElementById('reg-btn-text');
+    var spin = document.getElementById('reg-spin');
+    btn.disabled=true; txt.style.display='none'; spin.style.display='block';
+
+    var fname = document.getElementById('r-fname').value.trim();
+    var lname = document.getElementById('r-lname').value.trim();
+
+    var formData = new FormData();
+    formData.append('full_name', fname + ' ' + lname);
+    formData.append('email',    document.getElementById('r-email').value.trim());
+    formData.append('phone',    document.getElementById('r-phone').value.trim());
+    formData.append('password', document.getElementById('r-password').value);
+    formData.append('address',  document.getElementById('r-address').value.trim());
+
+    // AJAX call to PHP backend
+    fetch('ajax/register.php', { method:'POST', body:formData })
+        .then(function(res){ return res.json(); })
+        .then(function(data) {
+            btn.disabled=false; txt.style.display='block'; spin.style.display='none';
+            if (data.success) {
+                showMsg('reg-msg', '✅ ' + data.message, true);
+                localStorage.setItem('cf_user_logged', '1');
+                localStorage.setItem('cf_user_id',    data.id);
+                localStorage.setItem('cf_user_name',  data.name);
+                localStorage.setItem('cf_user_email', data.email);
+                setTimeout(function(){ window.location.href = 'Profile.html'; }, 1500);
+            } else {
+                showMsg('reg-msg', '❌ ' + data.message, false);
+            }
+        })
+        .catch(function() {
+            btn.disabled=false; txt.style.display='block'; spin.style.display='none';
+            showMsg('reg-msg', '❌ Connection error. Make sure WAMP is running.', false);
+        });
+}
+
+// ── ENTER KEY SUPPORT ──
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+        if (document.getElementById('login').classList.contains('active'))    doLogin();
+        else if (document.getElementById('register').classList.contains('active')) doRegister();
+    }
+});
+</script>
+</body>
+</html>

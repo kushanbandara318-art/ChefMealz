@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - ChefMealz</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .about-hero { background: linear-gradient(135deg, #fff3ee 0%, #ffe8dc 100%); padding: 80px 5%; text-align: center; }
+        .about-hero h1 { font-family: 'Poppins', sans-serif; font-size: 48px; font-weight: 800; letter-spacing: -1px; }
+        .about-hero h1 span { color: #FF5200; }
+        .about-hero p { color: #6b7280; font-size: 16px; max-width: 550px; margin: 14px auto 0; line-height: 1.8; }
+        .about-story { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; padding: 70px 5%; align-items: center; max-width: 1200px; margin: 0 auto; }
+        .about-story img { width: 100%; height: 380px; object-fit: cover; border-radius: 20px; box-shadow: 0 16px 40px rgba(255,82,0,0.15); }
+        .about-story h2 { font-family: 'Poppins', sans-serif; font-size: 34px; font-weight: 800; margin-bottom: 16px; letter-spacing: -0.5px; }
+        .about-story h2 span { color: #FF5200; }
+        .about-story p { color: #6b7280; font-size: 15px; line-height: 1.9; margin-bottom: 16px; }
+        .values-section { background: #f9fafb; padding: 70px 5%; }
+        .values-section h2 { font-family: 'Poppins', sans-serif; font-size: 32px; font-weight: 800; text-align: center; margin-bottom: 40px; }
+        .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1200px; margin: 0 auto; }
+        .value-card { background: #fff; border-radius: 14px; padding: 28px 22px; text-align: center; border: 1px solid #e5e7eb; transition: all 0.25s; }
+        .value-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(255,82,0,0.12); border-color: #FF5200; }
+        .value-icon { font-size: 36px; margin-bottom: 14px; }
+        .value-card h3 { font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+        .value-card p { font-size: 13px; color: #6b7280; line-height: 1.7; }
+        .team-section { padding: 70px 5%; max-width: 1200px; margin: 0 auto; }
+        .team-section h2 { font-family: 'Poppins', sans-serif; font-size: 32px; font-weight: 800; text-align: center; margin-bottom: 40px; }
+        .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 800px; margin: 0 auto; }
+        .team-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 24px; display: flex; align-items: center; gap: 18px; transition: all 0.25s; }
+        .team-card:hover { box-shadow: 0 6px 20px rgba(255,82,0,0.1); border-color: #FF5200; }
+        .team-avatar { width: 64px; height: 64px; border-radius: 50%; background: #FF5200; display: flex; align-items: center; justify-content: center; font-size: 26px; color: #fff; font-weight: 800; flex-shrink: 0; font-family: 'Poppins', sans-serif; }
+        .team-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+        .team-role { font-size: 12px; color: #FF5200; font-weight: 700; margin-bottom: 4px; }
+        .team-card p { font-size: 12px; color: #6b7280; line-height: 1.5; }
+        .about-cta { background: linear-gradient(135deg, #FF5200 0%, #ff7a3d 100%); padding: 80px 5%; text-align: center; }
+        .about-cta h2 { font-family: 'Poppins', sans-serif; font-size: 40px; font-weight: 800; color: #fff; margin-bottom: 12px; }
+        .about-cta p { color: rgba(255,255,255,0.88); font-size: 16px; margin-bottom: 28px; }
+        .cta-btn { background: #fff; color: #FF5200; padding: 14px 34px; border-radius: 30px; font-size: 15px; font-weight: 800; text-decoration: none; display: inline-block; font-family: 'Poppins', sans-serif; transition: all 0.2s; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+        .cta-btn:hover { transform: scale(1.04); }
+        @media (max-width: 768px) { .about-story { grid-template-columns: 1fr; gap: 30px; } .values-grid { grid-template-columns: 1fr; } .team-grid { grid-template-columns: 1fr; } .about-hero h1 { font-size: 32px; } }
+    </style>
+
+<style>
+
+.comment-section {
+    max-width: 860px;
+    margin: 60px auto 40px;
+    padding: 0 5%;
+}
+.comment-section-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 28px;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.comment-section-title span { color: #FF5200; }
+
+
+.comment-form-box {
+    background: #fff;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 18px;
+    padding: 24px 26px;
+    margin-bottom: 32px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+}
+.comment-form-box h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #111827;
+}
+.comment-name-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.comment-input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #111827;
+    background: #f9fafb;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+    outline: none;
+}
+.comment-input:focus { border-color: #FF5200; background: #fff; }
+.comment-textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #111827;
+    background: #f9fafb;
+    resize: vertical;
+    min-height: 100px;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+    outline: none;
+    margin-bottom: 12px;
+}
+.comment-textarea:focus { border-color: #FF5200; background: #fff; }
+.comment-rating-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: #6b7280;
+    font-weight: 600;
+}
+.star-picker span {
+    font-size: 22px;
+    cursor: pointer;
+    color: #d1d5db;
+    transition: color 0.15s;
+    user-select: none;
+}
+.star-picker span.active, .star-picker span:hover { color: #FF5200; }
+.comment-submit-btn {
+    background: #FF5200;
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    padding: 11px 28px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: background 0.2s, transform 0.1s;
+    box-shadow: 0 3px 12px rgba(255,82,0,0.28);
+}
+.comment-submit-btn:hover { background: #e04800; transform: scale(1.02); }
+
+
+.comment-list { display: flex; flex-direction: column; gap: 16px; }
+.comment-card {
+    background: #fff;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    transition: box-shadow 0.2s;
+}
+.comment-card:hover { box-shadow: 0 6px 20px rgba(255,82,0,0.08); border-color: #ffd5bf; }
+.comment-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+.comment-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: #FF5200;
+    color: #fff;
+    font-weight: 800;
+    font-size: 17px;
+    font-family: 'Poppins', sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+}
+.comment-meta { flex: 1; }
+.comment-author { font-weight: 700; font-size: 14px; color: #111827; }
+.comment-date { font-size: 12px; color: #9ca3af; margin-top: 1px; }
+.comment-stars { color: #FF5200; font-size: 14px; }
+.comment-body { font-size: 14px; color: #4b5563; line-height: 1.75; }
+.comment-helpful {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #9ca3af;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.comment-helpful button {
+    background: none;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    color: #6b7280;
+    transition: all 0.15s;
+}
+.comment-helpful button:hover { border-color: #FF5200; color: #FF5200; }
+.no-comments {
+    text-align: center;
+    padding: 30px;
+    color: #9ca3af;
+    font-size: 14px;
+}
+@media (max-width: 640px) {
+    .comment-name-row { grid-template-columns: 1fr; }
+    .comment-section-title { font-size: 20px; }
+}
+</style>
+</head>
+<body>
+<header>
+    <div class="navbar">
+        <a href="Index.html" class="logo"><img src="logo.jpeg" alt="ChefMealz logo"><span>ChefMealz</span></a>
+        <ul class="nav-links">
+            <li><a href="Index.html">Home</a></li>
+            <li><a href="Product.html">Menu</a></li>
+            <li><a href="About.html" class="active">About</a></li>
+            <li><a href="Contact.html">Contact</a></li>
+        </ul>
+        <div class="user-actions">
+            <a href="Login.html">Login</a>
+            <a href="Card.html" class="cart"><span>Cart</span><span class="cart-count">0</span></a>
+        </div>
+    </div>
+</header>
+<main>
+    <div class="about-hero">
+        <h1>We are <span>ChefMealz</span></h1>
+        <p>Born in Sri Lanka, built on flavour. We're passionate about connecting you with the best food your city has to offer — fast, fresh and delicious every single time.</p>
+    </div>
+
+    <div class="about-story">
+        <img src="img 02.png" alt="Our story">
+        <div>
+            <h2>Our <span>Story</span></h2>
+            <p>ChefMealz started with a simple idea: great food shouldn't be complicated to get. Founded in 2026, we set out to make Sri Lanka's most beloved dishes — from Kottu Roti to Biriyani — accessible to everyone, wherever they are.</p>
+            <p>Today we serve thousands of happy customers across Sri Lanka with a menu spanning 7 categories and 59 dishes, from local favourites like Watalappan and Kavum to international classics like BBQ Pizza and Korean Noodles.</p>
+            <p>Every dish is prepared fresh with quality ingredients, and every delivery is handled with care. That's the ChefMealz promise.</p>
+        </div>
+    </div>
+
+    <div class="values-section">
+        <h2>What we stand for</h2>
+        <div class="values-grid">
+            <div class="value-card"><div class="value-icon">🌿</div><h3>Fresh Always</h3><p>Every ingredient is sourced fresh daily. No compromises on quality, ever.</p></div>
+            <div class="value-card"><div class="value-icon">⚡</div><h3>Speed First</h3><p>30-minute average delivery. Because hunger doesn't wait.</p></div>
+            <div class="value-card"><div class="value-icon">❤️</div><h3>Made with Love</h3><p>Every dish is prepared by passionate chefs who care about what they serve.</p></div>
+            <div class="value-card"><div class="value-icon">🇱🇰</div><h3>Sri Lankan Soul</h3><p>Rooted in local flavours — we celebrate Sri Lankan culinary heritage proudly.</p></div>
+            <div class="value-card"><div class="value-icon">💚</div><h3>Community First</h3><p>We partner with local restaurants and support the communities we serve.</p></div>
+            <div class="value-card"><div class="value-icon">🔒</div><h3>Safe & Trusted</h3><p>Secure payments, hygienic packaging and transparent practices always.</p></div>
+        </div>
+    </div>
+
+    <div class="team-section">
+        <h2>Meet the Team</h2>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-avatar">K</div>
+                <div><h3>D.R.K.U.B Wickramasinghe</h3><div class="team-role">Co-Founder & Lead Developer</div><p>Passionate about building technology that connects people with great food.</p></div>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar">T</div>
+                <div><h3>A.M.T.R Aththanayaka</h3><div class="team-role">Co-Founder & UI/UX Designer</div><p>Crafting beautiful, intuitive experiences that make ordering food a delight.</p></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="about-cta">
+        <h2>Ready to order?</h2>
+        <p>Browse our 59-item menu across 7 categories and find your perfect meal today.</p>
+        <a href="Product.html" class="cta-btn">Explore Our Menu →</a>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-cotent">
+        <div class="footer-section"><div class="footer-logo">ChefMealz</div><p>Delivering happiness to your doorstep. Fast, fresh, always delicious.</p></div>
+        <div class="footer-section"><h3>Quick Links</h3><ul><li><a href="Index.html">Home</a></li><li><a href="Product.html">Menu</a></li><li><a href="About.html">About Us</a></li><li><a href="Contact.html">Contact</a></li></ul></div>
+        <div class="footer-section"><h3>Legal</h3><ul><li><a href="terms.html">Terms of Service</a></li><li><a href="Privacy.html">Privacy Policy</a></li></ul></div>
+        <div class="footer-section"><h3>Contact Us</h3><ul><li>📧 hello@chefmealz.lk</li><li>📞 +94 77 123 456</li><li>📍 Colombo, Sri Lanka</li></ul></div>
+    </div>
+    <div class="copyright"><p>© 2026 ChefMealz. All rights reserved.</p><p>Made with ❤️ in Sri Lanka</p></div>
+</footer>
+<script src="cart.js"></script>
+</body>
+</html>

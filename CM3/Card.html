@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - ChefMealz</title>
+    <link rel="stylesheet" href="style.css">
+<style>
+.cart-empty{text-align:center;padding:80px 20px;}
+.cart-empty .empty-icon{font-size:80px;margin-bottom:20px;}
+.cart-empty h2{font-size:24px;font-weight:800;color:#111827;margin-bottom:10px;}
+.cart-empty p{font-size:15px;color:#6b7280;margin-bottom:24px;}
+.cart-empty a{background:#FF5200;color:#fff;padding:14px 32px;border-radius:25px;font-weight:700;text-decoration:none;font-size:15px;}
+.order-success{display:none;text-align:center;padding:60px 20px;max-width:500px;margin:0 auto;}
+.order-success .success-icon{font-size:80px;margin-bottom:20px;}
+.order-success h2{font-size:26px;font-weight:800;color:#111827;margin-bottom:10px;}
+.order-success p{font-size:15px;color:#6b7280;margin-bottom:8px;}
+.order-success .order-code{font-size:20px;font-weight:800;color:#FF5200;background:#fff3ee;padding:12px 24px;border-radius:12px;display:inline-block;margin:16px 0;}
+.order-success a{background:#FF5200;color:#fff;padding:14px 32px;border-radius:25px;font-weight:700;text-decoration:none;font-size:15px;display:inline-block;margin-top:10px;}
+
+
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal{background:#fff;border-radius:20px;padding:32px;width:480px;max-width:94vw;max-height:90vh;overflow-y:auto;}
+.modal h3{font-size:18px;font-weight:800;margin-bottom:20px;color:#111827;}
+.modal-group{margin-bottom:14px;}
+.modal-group label{display:block;font-size:12px;font-weight:700;color:#6b7280;margin-bottom:6px;}
+.modal-group input, .modal-group select{width:100%;padding:11px 14px;border:1.5px solid #e5e7eb;border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color .2s;}
+.modal-group input:focus, .modal-group select:focus{border-color:#FF5200;}
+.modal-btn{width:100%;background:#FF5200;color:#fff;border:none;padding:14px;border-radius:12px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:8px;transition:background .2s;}
+.modal-btn:hover{background:#cc4200;}
+.modal-btn:disabled{opacity:.7;cursor:not-allowed;}
+.modal-close{float:right;background:none;border:none;font-size:22px;cursor:pointer;color:#9ca3af;}
+.spinner{display:none;width:18px;height:18px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:spin .6s linear infinite;margin:0 auto;}
+@keyframes spin{to{transform:rotate(360deg);}}
+</style>
+</head>
+<body>
+<header>
+    <div class="navbar">
+        <a href="Index.html" class="logo"><img src="logo.jpeg" alt="ChefMealz logo"><span>ChefMealz</span></a>
+        <ul class="nav-links">
+            <li><a href="Index.html">Home</a></li>
+            <li><a href="Product.html">Menu</a></li>
+            <li><a href="About.html">About</a></li>
+            <li><a href="Contact.html">Contact</a></li>
+        </ul>
+        <div class="user-actions">
+            <a href="Login.html" id="nav-login-link">Login</a>
+            <a href="Card.html" class="cart"><span>Cart</span><span class="cart-count" id="cartCount">0</span></a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="cart-header"><h1>🛒 Your Cart</h1></div>
+
+    
+    <div id="order-success" class="order-success">
+        <div class="success-icon">🎉</div>
+        <h2>Order Placed Successfully!</h2>
+        <p>Thank you for choosing ChefMealz!</p>
+        <p>Your order will be delivered in <strong>30 minutes</strong></p>
+        <div class="order-code" id="success-order-code">#CF000000</div>
+        <br>
+        <p style="font-size:13px;color:#6b7280">You can track your order in your profile</p>
+        <a href="Index.html">Back to Home →</a>
+    </div>
+
+    
+    <div id="empty-cart" class="cart-empty" style="display:none;">
+        <div class="empty-icon">🛒</div>
+        <h2>Your cart is empty!</h2>
+        <p>Add some delicious items from our menu.</p>
+        <a href="Product.html">Browse Menu →</a>
+    </div>
+
+    
+    <div id="cart-with-items">
+        <div class="cart-layout">
+            <div class="cart-items" id="cart-items-list"></div>
+            <div class="order-summary">
+                <h2>Order Summary</h2>
+                <div class="summary-row"><span>Subtotal</span><span id="subtotal">LKR 0</span></div>
+                <div class="summary-row"><span>Delivery Fee</span><span style="color:#22c55e">FREE</span></div>
+                <div class="summary-row" id="discount-row" style="display:none">
+                    <span id="discount-label">Discount</span>
+                    <span id="discount-val" style="color:#ef4444"></span>
+                </div>
+                <div class="summary-row total"><span>Total</span><span id="total">LKR 0</span></div>
+                <div class="promo-input">
+                    <input type="text" placeholder="Promo code e.g. CHEFNEW" id="promoInput">
+                    <button onclick="applyPromo()">Apply</button>
+                </div>
+                <div id="promo-msg" style="font-size:12px;margin-bottom:10px;display:none;"></div>
+                <button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout →</button>
+                <p style="text-align:center;font-size:11px;color:#6b7280;margin-top:12px;">🔒 Secure, encrypted checkout</p>
+            </div>
+        </div>
+
+        
+        <section class="products" style="margin-top:0;">
+            <div class="sec-header">
+                <h2 class="section-title">🍽️ You might also like</h2>
+                <a href="Product.html" class="see-all">See all →</a>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="img 29.webp" alt="Cheese Burger">
+                    <div class="product-info"><h3 class="product-title">Classic Cheese Burger</h3>
+                    <div class="product-footer"><span class="product-price">LKR 950</span>
+                    <button class="add-to-cart" onclick="quickAdd('Classic Cheese Burger',950,'img 29.webp',this)">+</button></div></div>
+                </div>
+                <div class="product-card">
+                    <img src="img 25.webp" alt="BBQ Pizza">
+                    <div class="product-info"><h3 class="product-title">BBQ Chicken Pizza</h3>
+                    <div class="product-footer"><span class="product-price">LKR 2,250</span>
+                    <button class="add-to-cart" onclick="quickAdd('BBQ Chicken Pizza',2250,'img 25.webp',this)">+</button></div></div>
+                </div>
+                <div class="product-card">
+                    <img src="img 48.jpg" alt="Lava Cake">
+                    <div class="product-info"><h3 class="product-title">Chocolate Lava Cake</h3>
+                    <div class="product-footer"><span class="product-price">LKR 380</span>
+                    <button class="add-to-cart" onclick="quickAdd('Chocolate Lava Cake',380,'img 48.jpg',this)">+</button></div></div>
+                </div>
+                <div class="product-card">
+                    <img src="img 50.jpg" alt="Watalappan">
+                    <div class="product-info"><h3 class="product-title">Watalappan</h3>
+                    <div class="product-footer"><span class="product-price">LKR 280</span>
+                    <button class="add-to-cart" onclick="quickAdd('Watalappan',280,'img 50.jpg',this)">+</button></div></div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+
+<div class="modal-overlay" id="checkout-modal">
+    <div class="modal">
+        <button class="modal-close" onclick="closeCheckout()">✕</button>
+        <h3>🛵 Complete Your Order</h3>
+        <div class="modal-group">
+            <label>Delivery Address *</label>
+            <input type="text" id="co-address" placeholder="Enter your full delivery address">
+        </div>
+        <div class="modal-group">
+            <label>Payment Method</label>
+            <select id="co-payment">
+                <option value="cash">💵 Cash on Delivery</option>
+                <option value="card">💳 Credit / Debit Card</option>
+                <option value="online">📱 Online Payment</option>
+            </select>
+        </div>
+        <div style="background:#f9fafb;border-radius:12px;padding:14px;margin-bottom:14px;">
+            <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;">
+                <span>Subtotal</span><span id="co-sub">LKR 0</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;">
+                <span>Delivery</span><span style="color:#22c55e">FREE</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:800;">
+                <span>Total</span><span id="co-total" style="color:#FF5200">LKR 0</span>
+            </div>
+        </div>
+        <button class="modal-btn" id="place-order-btn" onclick="placeOrder()">
+            <span id="place-btn-text">Place Order →</span>
+            <div class="spinner" id="place-spinner"></div>
+        </button>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-cotent">
+        <div class="footer-section"><div class="footer-logo">ChefMealz</div><p>Delivering happiness to your doorstep.</p></div>
+        <div class="footer-section"><h3>Quick Links</h3><ul><li><a href="Index.html">Home</a></li><li><a href="Product.html">Menu</a></li><li><a href="Contact.html">Contact</a></li></ul></div>
+        <div class="footer-section"><h3>Legal</h3><ul><li><a href="terms.html">Terms</a></li><li><a href="Privacy.html">Privacy</a></li></ul></div>
+        <div class="footer-section"><h3>Contact Us</h3><ul><li>📧 hello@chefmealz.lk</li><li>📞 +94 77 123 456</li></ul></div>
+    </div>
+    <div class="copyright"><p>© 2026 ChefMealz. All rights reserved.</p><p>Made with ❤️ in Sri Lanka</p></div>
+</footer>
+
+<script>
+
+function getCart(){ return JSON.parse(localStorage.getItem('cf_cart')||'[]'); }
+function saveCart(c){ localStorage.setItem('cf_cart', JSON.stringify(c)); }
+
+function updateCartCount(){
+    var n = getCart().reduce(function(s,i){ return s+i.qty; },0);
+    document.querySelectorAll('.cart-count').forEach(function(el){ el.textContent=n; });
+}
+
+function quickAdd(name, price, image, btn){
+    var cart = getCart();
+    var ex = cart.find(function(i){ return i.name===name; });
+    if(ex){ ex.qty++; } else { cart.push({name:name,price:price,image:image,qty:1}); }
+    saveCart(cart);
+    updateCartCount();
+    renderCart();
+    var orig = btn.textContent;
+    btn.textContent='✓'; btn.style.background='#22c55e'; btn.style.color='#fff';
+    setTimeout(function(){ btn.textContent=orig; btn.style.background=''; btn.style.color=''; },1000);
+}
+
+
+function renderCart(){
+    var cart = getCart();
+    if (!cart.length){
+        document.getElementById('empty-cart').style.display='block';
+        document.getElementById('cart-with-items').style.display='none';
+        document.getElementById('order-success').style.display='none';
+        return;
+    }
+    document.getElementById('empty-cart').style.display='none';
+    document.getElementById('cart-with-items').style.display='block';
+
+    document.getElementById('cart-items-list').innerHTML = cart.map(function(item,idx){
+        return '<div class="cart-item">' +
+            '<img src="'+item.image+'" alt="'+item.name+'" onerror="this.src=\'img 01.png\'">' +
+            '<div class="cart-item-info">' +
+                '<div class="cart-item-name">'+item.name+'</div>' +
+                '<div class="cart-item-sub">LKR '+item.price.toLocaleString()+' each</div>' +
+                '<div class="qty-control">' +
+                    '<button onclick="changeQty('+idx+',-1)">-</button>' +
+                    '<span>'+item.qty+'</span>' +
+                    '<button onclick="changeQty('+idx+',1)">+</button>' +
+                '</div>' +
+            '</div>' +
+            '<div class="cart-item-price">LKR '+(item.price*item.qty).toLocaleString()+'</div>' +
+            '<button class="remove-btn" onclick="removeItem('+idx+')">✕</button>' +
+        '</div>';
+    }).join('');
+    updateSummary();
+}
+
+function changeQty(idx, delta){
+    var cart=getCart(); cart[idx].qty=Math.max(1,cart[idx].qty+delta);
+    saveCart(cart); renderCart(); updateCartCount();
+}
+
+function removeItem(idx){
+    var cart=getCart(); cart.splice(idx,1);
+    saveCart(cart); renderCart(); updateCartCount();
+}
+
+var discountRate=0, discountAmount=0;
+function updateSummary(){
+    var cart=getCart();
+    var sub=cart.reduce(function(s,i){ return s+(i.price*i.qty); },0);
+    discountAmount=Math.round(sub*discountRate);
+    var total=sub-discountAmount;
+    document.getElementById('subtotal').textContent='LKR '+sub.toLocaleString();
+    document.getElementById('total').textContent='LKR '+total.toLocaleString();
+    if(discountAmount>0){
+        document.getElementById('discount-row').style.display='flex';
+        document.getElementById('discount-label').textContent='Discount ('+Math.round(discountRate*100)+'%)';
+        document.getElementById('discount-val').textContent='-LKR '+discountAmount.toLocaleString();
+    }
+    
+    document.getElementById('co-sub').textContent='LKR '+sub.toLocaleString();
+    document.getElementById('co-total').textContent='LKR '+total.toLocaleString();
+}
+
+function applyPromo(){
+    var code=document.getElementById('promoInput').value.trim().toUpperCase();
+    var msg=document.getElementById('promo-msg');
+    msg.style.display='block';
+    if(code==='CHEFNEW'){ discountRate=0.20; msg.style.color='#22c55e'; msg.textContent='✅ CHEFNEW: 20% discount applied!'; }
+    else if(code==='SAVE50'){ discountRate=0.05; msg.style.color='#22c55e'; msg.textContent='✅ Discount applied!'; }
+    else { msg.style.color='#ef4444'; msg.textContent='❌ Invalid promo code. Try CHEFNEW'; return; }
+    updateSummary();
+}
+
+
+function openCheckout(){
+    var cart=getCart();
+    if(!cart.length){ alert('Your cart is empty!'); return; }
+
+    syncSession().then(function(data){
+        if(!data.logged_in){
+            if(confirm('Please login to place an order so you can track it in your profile.\n\nGo to login page?')){
+                window.location.href='Login.html';
+            }
+            return;
+        }
+        
+        var addr=localStorage.getItem('cf_user_address')||'';
+        document.getElementById('co-address').value=addr;
+        updateSummary();
+        document.getElementById('checkout-modal').classList.add('open');
+    });
+}
+
+function closeCheckout(){
+    document.getElementById('checkout-modal').classList.remove('open');
+}
+
+
+function placeOrder(){
+    var address=document.getElementById('co-address').value.trim();
+    if(!address){ alert('Please enter your delivery address!'); return; }
+
+    var cart    = getCart();
+    var sub     = cart.reduce(function(s,i){ return s+(i.price*i.qty); },0);
+    var total   = sub - discountAmount;
+    var payment = document.getElementById('co-payment').value;
+    var userId  = localStorage.getItem('cf_user_id') || 0;
+    var promo   = document.getElementById('promoInput').value.trim().toUpperCase();
+
+    
+    var btn  = document.getElementById('place-order-btn');
+    var txt  = document.getElementById('place-btn-text');
+    var spin = document.getElementById('place-spinner');
+    btn.disabled=true; txt.style.display='none'; spin.style.display='block';
+
+    var formData = new FormData();
+    formData.append('user_id',        userId);
+    formData.append('total',          total);
+    formData.append('address',        address);
+    formData.append('payment_method', payment);
+    formData.append('promo_code',     promo);
+    formData.append('discount',       discountAmount);
+    formData.append('items',          JSON.stringify(cart));
+
+    
+    fetch('ajax/place_order.php', { method:'POST', body:formData })
+        .then(function(res){ return res.json(); })
+        .then(function(data){
+            btn.disabled=false; txt.style.display='block'; spin.style.display='none';
+            closeCheckout();
+            if(data.success){
+                
+                localStorage.removeItem('cf_cart');
+                updateCartCount();
+                
+                document.getElementById('cart-with-items').style.display='none';
+                document.getElementById('empty-cart').style.display='none';
+                document.getElementById('order-success').style.display='block';
+                document.getElementById('success-order-code').textContent='#'+data.order_code;
+            } else {
+                alert('❌ ' + data.message);
+            }
+        })
+        .catch(function(){
+            btn.disabled=false; txt.style.display='block'; spin.style.display='none';
+            alert('❌ Connection error. Make sure WAMP is running.');
+        });
+}
+
+
+function syncSession(){
+    return fetch('ajax/check_session.php')
+        .then(function(res){ return res.json(); })
+        .then(function(data){
+            if(data.logged_in){
+                localStorage.setItem('cf_user_logged','1');
+                localStorage.setItem('cf_user_id', data.id);
+                localStorage.setItem('cf_user_name', data.name);
+                localStorage.setItem('cf_user_email', data.email);
+                var link=document.getElementById('nav-login-link');
+                if(link){ link.textContent='👤 '+(data.name||'Account'); link.href='Profile.html'; }
+            } else {
+                localStorage.removeItem('cf_user_logged');
+                localStorage.removeItem('cf_user_id');
+                localStorage.removeItem('cf_user_name');
+                localStorage.removeItem('cf_user_email');
+            }
+            return data;
+        })
+        .catch(function(){ return {logged_in:false}; });
+}
+
+
+window.addEventListener('DOMContentLoaded', function(){
+    updateCartCount();
+    renderCart();
+    syncSession();
+});
+</script>
+</body>
+</html>

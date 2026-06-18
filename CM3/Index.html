@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChefMealz - Fresh Food Delivered Fast</title>
+    <link rel="stylesheet" href="style.css">
+
+<style>
+
+.comment-section {
+    max-width: 860px;
+    margin: 60px auto 40px;
+    padding: 0 5%;
+}
+.comment-section-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 28px;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.comment-section-title span { color: #FF5200; }
+
+
+.comment-form-box {
+    background: #fff;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 18px;
+    padding: 24px 26px;
+    margin-bottom: 32px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+}
+.comment-form-box h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #111827;
+}
+.comment-name-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.comment-input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #111827;
+    background: #f9fafb;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+    outline: none;
+}
+.comment-input:focus { border-color: #FF5200; background: #fff; }
+.comment-textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #111827;
+    background: #f9fafb;
+    resize: vertical;
+    min-height: 100px;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+    outline: none;
+    margin-bottom: 12px;
+}
+.comment-textarea:focus { border-color: #FF5200; background: #fff; }
+.comment-rating-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: #6b7280;
+    font-weight: 600;
+}
+.star-picker span {
+    font-size: 22px;
+    cursor: pointer;
+    color: #d1d5db;
+    transition: color 0.15s;
+    user-select: none;
+}
+.star-picker span.active, .star-picker span:hover { color: #FF5200; }
+.comment-submit-btn {
+    background: #FF5200;
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    padding: 11px 28px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: background 0.2s, transform 0.1s;
+    box-shadow: 0 3px 12px rgba(255,82,0,0.28);
+}
+.comment-submit-btn:hover { background: #e04800; transform: scale(1.02); }
+
+
+.comment-list { display: flex; flex-direction: column; gap: 16px; }
+.comment-card {
+    background: #fff;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    transition: box-shadow 0.2s;
+}
+.comment-card:hover { box-shadow: 0 6px 20px rgba(255,82,0,0.08); border-color: #ffd5bf; }
+.comment-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+.comment-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: #FF5200;
+    color: #fff;
+    font-weight: 800;
+    font-size: 17px;
+    font-family: 'Poppins', sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+}
+.comment-meta { flex: 1; }
+.comment-author { font-weight: 700; font-size: 14px; color: #111827; }
+.comment-date { font-size: 12px; color: #9ca3af; margin-top: 1px; }
+.comment-stars { color: #FF5200; font-size: 14px; }
+.comment-body { font-size: 14px; color: #4b5563; line-height: 1.75; }
+.comment-helpful {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #9ca3af;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.comment-helpful button {
+    background: none;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    color: #6b7280;
+    transition: all 0.15s;
+}
+.comment-helpful button:hover { border-color: #FF5200; color: #FF5200; }
+.no-comments {
+    text-align: center;
+    padding: 30px;
+    color: #9ca3af;
+    font-size: 14px;
+}
+@media (max-width: 640px) {
+    .comment-name-row { grid-template-columns: 1fr; }
+    .comment-section-title { font-size: 20px; }
+}
+</style>
+</head>
+<body>
+<header>
+    <div class="navbar">
+        <a href="Index.html" class="logo"><img src="logo.jpeg" alt="ChefMealz logo"><span>ChefMealz</span></a>
+        <ul class="nav-links">
+            <li><a href="Index.html" class="active">Home</a></li>
+            <li><a href="Product.html">Menu</a></li>
+            <li><a href="About.html">About</a></li>
+            <li><a href="Contact.html">Contact</a></li>
+        </ul>
+        <div class="user-actions">
+            <a href="Login.html">Login</a>
+            <a href="Card.html" class="cart"><span>Cart</span><span class="cart-count">0</span></a>
+        </div>
+    </div>
+</header>
+<main>
+    <section class="hero">
+        <div class="hero-text">
+            <div class="hero-badge">🚀 Fast delivery in 30 min</div>
+            <h1>Hungry? <span>Order</span><br>in minutes.</h1>
+            <p>Discover Sri Lanka's best dishes — Kottu, Biriyani, Burgers, Pizza & more, delivered fresh to your door.</p>
+            <div class="hero-search">
+                <input type="text" placeholder="Search for food...">
+                <button onclick="window.location='Product.html'">Search 🔍</button>
+            </div>
+        </div>
+        <div class="hero-img-wrap">
+            <img src="delivery-rider.webp" alt="Fast Delivery Rider">
+            <div class="hero-floating top">
+                <span class="fi"></span>
+                <div><div style="font-size:13px;font-weight:800;"></div><div style="font-size:10px;color:#6b7280;"></div></div>
+            </div>
+            <div class="hero-floating bottom">
+                <span class="fi"></span>
+                <div><div style="font-size:13px;font-weight:800;"></div><div style="font-size:10px;color:#6b7280;"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stat-item"><div class="stat-num">59+</div><div class="stat-label">Menu Items</div></div>
+        <div class="stat-item"><div class="stat-num">50K+</div><div class="stat-label">Happy Customers</div></div>
+        <div class="stat-item"><div class="stat-num">30 min</div><div class="stat-label">Avg. Delivery</div></div>
+        <div class="stat-item"><div class="stat-num">4.9 ★</div><div class="stat-label">App Rating</div></div>
+    </section>
+
+    <section class="categories">
+        <h2 class="section-title">What are you craving?</h2>
+        <div class="cat-list">
+            <div class="cat-pill active"> All</div>
+            <div class="cat-pill"> Kottu</div>
+            <div class="cat-pill"> Rice &amp; Curry</div>
+            <div class="cat-pill"> Noodles</div>
+            <div class="cat-pill"> Burgers</div>
+            <div class="cat-pill"> Pizza</div>
+            <div class="cat-pill"> Fries</div>
+            <div class="cat-pill"> Short Eats</div>
+            <div class="cat-pill"> Desserts</div>
+            <div class="cat-pill"> Beverages</div>
+        </div>
+    </section>
+
+    <section class="products">
+        <div class="sec-header">
+            <h2 class="section-title">🔥 Popular Right Now</h2>
+            <a href="Product.html" class="see-all">See all →</a>
+        </div>
+        <div class="product-grid">
+            <div class="product-card" onclick="window.location='Product-detail.html'">
+                <img src="img 01.png" alt="Chicken Kottu">
+                <div class="product-info">
+                    <div class="product-tag">🏆 Best Seller</div>
+                    <div class="product-rating">★ ★ ★ ★ ★ 4.9 · </div>
+                    <h3 class="product-title">Chicken Kottu</h3>
+                    <p class="product-desc">Shredded roti stir-fried with chicken, egg &amp; aromatic spices.</p>
+                    <div class="product-footer"><span class="product-price">LKR 1200</span><button class="add-to-cart">+</button></div>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location='Product-detail.html'">
+                <img src="img 14.jpg" alt="Chicken Biriyani">
+                <div class="product-info">
+                    <div class="product-tag">👨‍🍳 Chef's Pick</div>
+                    <div class="product-rating">★ ★ ★ ★ ★ 4.9 · </div>
+                    <h3 class="product-title">Chicken Biriyani</h3>
+                    <p class="product-desc">Fragrant basmati rice layered with spiced chicken &amp; saffron.</p>
+                    <div class="product-footer"><span class="product-price">LKR 1250</span><button class="add-to-cart">+</button></div>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location='Product-detail.html'">
+                <img src="img 29.webp" alt="Classic Cheese Burger">
+                <div class="product-info">
+                    <div class="product-tag">🔥 Trending</div>
+                    <div class="product-rating">★ ★ ★ ★ ★ 4.9 · </div>
+                    <h3 class="product-title">Classic Cheese Burger</h3>
+                    <p class="product-desc">Beef patty, cheddar, pickles &amp; special house sauce.</p>
+                    <div class="product-footer"><span class="product-price">LKR 950</span><button class="add-to-cart">+</button></div>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location='Product-detail.html'">
+                <img src="img 25.webp" alt="BBQ Chicken Pizza">
+                <div class="product-info">
+                    <div class="product-tag">⭐ Popular</div>
+                    <div class="product-rating">★ ★ ★ ★ ★ 4.9 · </div>
+                    <h3 class="product-title">BBQ Chicken Pizza</h3>
+                    <p class="product-desc">Smoky BBQ sauce, chicken strips, red onion &amp; cheddar.</p>
+                    <div class="product-footer"><span class="product-price">LKR 2250</span><button class="add-to-cart">+</button></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <h2 class="section-title">How ChefMealz works</h2>
+        <div class="steps-grid">
+            <div class="step-card"><div class="step-num">1</div><div class="step-icon">📍</div><h3>Set your location</h3><p>Enter your delivery address and we'll find restaurants near you.</p></div>
+            <div class="step-card"><div class="step-num">2</div><div class="step-icon">🍽️</div><h3>Choose your meal</h3><p>Browse our 7-category menu and add your favourites to the cart.</p></div>
+            <div class="step-card"><div class="step-num">3</div><div class="step-icon">🚀</div><h3>Fast delivery</h3><p>Track your order in real-time — hot, fresh food at your door in 30 min.</p></div>
+        </div>
+    </section>
+
+    <section class="promo-section">
+        <div class="promo-banner">
+            <div>
+                <h2>Get 20% off your first order!</h2>
+                <p>Use code <strong>CHEFNEW</strong> at checkout. Limited time offer.</p>
+            </div>
+            <a href="Login.html" class="promo-btn">Claim Offer →</a>
+        </div>
+    </section>
+
+    <section class="products">
+        <div class="sec-header">
+            <h2 class="section-title">🆕 New on ChefMealz</h2>
+            <a href="Product.html" class="see-all">See all →</a>
+        </div>
+        <div class="product-grid">
+            <div class="product-card" onclick="window.location='Product-detail.html'">
+                <img src="img 22.webp" alt="Korean Spicy Noodles">
+                <div class="product-info">
+                    <div class="product-tag">🆕 New</div>
+                    <div class="product-rating">★ ★ ★ ★ ★ 4.8 · </div>
+                    <h3 class="product-title">Korean Spicy Garlic Seafood Noodles</h3>
+                    <p class="product-desc">Chewy noodles in fiery garlic broth with mixed seafood.</p>
+                    <div class="product-footer"><span class="product-price">LKR 1350</span><button class="add-to-cart">+</button></div>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location='Product-detail.html'">
+                <img src="img 48.jpg" alt="Chocolate Lava Cake">
+                <div class="product-info">
+                    <div class="product-tag">🍰 Dessert</div>
+                    <div class="product-rating">★ ★ ★ ★ ★ 4.9 · </div>
+                    <h3 class="product-title">Chocolate Lava Cake</h3>
+                    <p class="product-desc">Warm chocolate cake with gooey molten centre &amp; cream.</p>
+                    <div class="product-footer"><span class="product-price">LKR 380</span><button class="add-to-cart">+</button></div>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location='Product-detail.html'">
+                <img src="img 15.jpeg" alt="Mutton Biriyani">
+                <div class="product-info">
+                    <div class="product-tag">💎 Premium</div>
+                    <div class="product-rating">★ ★ ★ ★ ★ 4.9 · </div>
+                    <h3 class="product-title">Mutton Biriyani</h3>
+                    <p class="product-desc">Slow-cooked mutton with aromatic basmati &amp; caramelized onions.</p>
+                    <div class="product-footer"><span class="product-price">LKR 1,500</span><button class="add-to-cart">+</button></div>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location='Product-detail.html'">
+                <img src="img 50.jpg" alt="Watalappan">
+                <div class="product-info">
+                    <div class="product-tag">🇱🇰 Local Fav</div>
+                    <div class="product-rating">★ ★ ★ ★ ★ 4.9 · </div>
+                    <h3 class="product-title">Watalappan</h3>
+                    <p class="product-desc">Traditional Sri Lankan coconut custard with jaggery &amp; cashews.</p>
+                    <div class="product-footer"><span class="product-price">LKR 280</span><button class="add-to-cart">+</button></div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-cotent">
+        <div class="footer-section">
+            <div class="footer-logo">ChefMealz</div>
+            <p>Delivering happiness to your doorstep. Fast, fresh, always delicious — 7 categories, 59 dishes.</p>
+            <div class="footer-social"><a href="#">📘</a><a href="#">📸</a><a href="#">🐦</a></div>
+        </div>
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="Index.html">🏠 Home</a></li>
+                <li><a href="Product.html">🍽️ Menu</a></li>
+                <li><a href="About.html">ℹ️ About Us</a></li>
+                <li><a href="Contact.html">📞 Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>Legal</h3>
+            <ul>
+                <li><a href="terms.html">Terms of Service</a></li>
+                <li><a href="Privacy.html">Privacy Policy</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>Contact Us</h3>
+            <ul>
+                <li>📧 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="90f8f5fcfcffd0f3f8f5f6fdf5f1fceabefcfb">[email&#160;protected]</a></li>
+                <li>📞 +94 77 123 456</li>
+                <li>📍 Colombo, Sri Lanka</li>
+            </ul>
+        </div>
+    </div>
+    <div class="copyright">
+        <p>© 2026 ChefMealz. All rights reserved.</p>
+        <p>Made with ❤️ in Sri Lanka</p>
+    </div>
+</footer>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+document.querySelectorAll('.cat-pill').forE

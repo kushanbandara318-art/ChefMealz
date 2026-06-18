@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - ChefMealz</title>
+    <link rel="stylesheet" href="style.css">
+<style>
+.msg-box{display:none;padding:12px 16px;border-radius:10px;font-size:13px;font-weight:600;margin-bottom:16px;}
+.msg-ok{background:#dcfce7;border:1px solid #86efac;color:#166534;display:block;}
+.msg-err{background:#fee2e2;border:1px solid #fca5a5;color:#991b1b;display:block;}
+.orders-loading{text-align:center;padding:30px;color:#9ca3af;font-size:14px;}
+.spinner-sm{display:inline-block;width:16px;height:16px;border:2px solid #FF5200;
+  border-top-color:transparent;border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle;margin-right:6px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.order-status-badge{padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;display:inline-block;}
+.s-pending{background:#fff3e0;color:#e65100;}.s-confirmed{background:#e3f2fd;color:#1565c0;}
+.s-preparing{background:#fffde7;color:#f57f17;}.s-on_the_way{background:#e8f5e9;color:#2e7d32;}
+.s-delivered{background:#e8f5e9;color:#2e7d32;}.s-cancelled{background:#ffebee;color:#c62828;}
+.save-btn:disabled{opacity:.7;cursor:not-allowed;}
+.profile-not-logged{text-align:center;padding:60px 20px;}
+.profile-not-logged h2{font-size:22px;font-weight:700;color:#111827;margin-bottom:10px;}
+.profile-not-logged p{font-size:14px;color:#6b7280;margin-bottom:20px;}
+.profile-not-logged a{background:#FF5200;color:#fff;padding:12px 28px;border-radius:25px;font-weight:700;text-decoration:none;font-size:14px;}
+</style>
+</head>
+<body>
+<header>
+    <div class="navbar">
+        <a href="Index.html" class="logo"><img src="logo.jpeg" alt="ChefMealz logo"><span>ChefMealz</span></a>
+        <ul class="nav-links">
+            <li><a href="Index.html">Home</a></li>
+            <li><a href="Product.html">Menu</a></li>
+            <li><a href="About.html">About</a></li>
+            <li><a href="Contact.html">Contact</a></li>
+        </ul>
+        <div class="user-actions">
+            <a href="Card.html" class="cart"><span>Cart</span><span class="cart-count">0</span></a>
+        </div>
+    </div>
+</header>
+
+<main>
+
+    
+    <div id="not-logged" class="profile-not-logged" style="display:none;">
+        <div style="font-size:60px;margin-bottom:16px;">🔒</div>
+        <h2>Please Sign In</h2>
+        <p>You need to be logged in to view your profile and order history.</p>
+        <a href="Login.html">Sign In / Register →</a>
+    </div>
+
+    
+    <div id="profile-content" class="profile-layout" style="display:none;">
+        <aside class="profile-sidebar">
+            <div class="profile-head">
+                <div class="profile-avatar" id="p-avatar">?</div>
+                <h2 id="p-name">Loading...</h2>
+                <p id="p-email">-</p>
+            </div>
+            <nav class="profile-menu">
+                <a href="#" class="active" onclick="showTab('overview',this)">👤 My Profile</a>
+                <a href="#" onclick="showTab('orders',this)">📦 Order History</a>
+                <a href="purchase-history.php">🧾 Purchase History Page</a>
+                <a href="order-tracking.php">🚚 Order Tracking Page</a>
+                <a href="#" onclick="showTab('info',this)">✏️ Edit Profile</a>
+                <a href="Login.html" onclick="doLogout()" style="color:#ef4444;">🚪 Sign Out</a>
+            </nav>
+        </aside>
+
+        <div class="profile-main">
+
+            
+            <div id="tab-overview">
+                <div class="profile-card">
+                    <h2>Account Overview</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card"><div class="n" id="total-orders">—</div><div class="l">Orders Placed</div></div>
+                        <div class="stat-card"><div class="n" id="total-spent">—</div><div class="l">Total Spent</div></div>
+                        <div class="stat-card"><div class="n">4.9 ★</div><div class="l">Avg. Rating</div></div>
+                    </div>
+                </div>
+                <div class="profile-card">
+                    <h2>Recent Orders</h2>
+                    <div id="recent-orders-list">
+                        <div class="orders-loading"><span class="spinner-sm"></span> Loading orders...</div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div id="tab-orders" style="display:none;">
+                <div class="profile-card">
+                    <h2>📦 Order History</h2>
+                    <div id="all-orders-list">
+                        <div class="orders-loading"><span class="spinner-sm"></span> Loading all orders...</div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div id="tab-info" style="display:none;">
+                <div class="profile-card">
+                    <h2>✏️ Edit Profile</h2>
+                    <div id="profile-msg" class="msg-box"></div>
+                    <div class="form-grid">
+                        <div class="form-group"><label>First Name</label><input type="text" id="pf-fname" placeholder="First Name"></div>
+                        <div class="form-group"><label>Last Name</label><input type="text" id="pf-lname" placeholder="Last Name"></div>
+                        <div class="form-group"><label>Email Address</label><input type="email" id="pf-email" placeholder="Email" readonly style="opacity:.7;cursor:not-allowed;"></div>
+                        <div class="form-group"><label>Phone Number</label><input type="tel" id="pf-phone" placeholder="+94 77 123 456"></div>
+                        <div class="form-group" style="grid-column:span 2;"><label>Delivery Address</label><input type="text" id="pf-address" placeholder="Full delivery address"></div>
+                        <div class="form-group"><label>New Password <span style="font-size:11px;color:#9ca3af;">(leave blank to keep)</span></label><input type="password" id="pf-password" placeholder="••••••••"></div>
+                    </div>
+                    <button class="save-btn" id="save-profile-btn" onclick="saveProfile()">Save Changes</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-cotent">
+        <div class="footer-section"><div class="footer-logo">ChefMealz</div><p>Delivering happiness to your doorstep.</p></div>
+        <div class="footer-section"><h3>Quick Links</h3><ul><li><a href="Index.html">Home</a></li><li><a href="Product.html">Menu</a></li></ul></div>
+        <div class="footer-section"><h3>Contact Us</h3><ul><li>📧 hello@chefmealz.lk</li></ul></div>
+        <div class="footer-section"><h3>Legal</h3><ul><li><a href="terms.html">Terms</a></li><li><a href="Privacy.html">Privacy</a></li></ul></div>
+    </div>
+    <div class="copyright"><p>© 2026 ChefMealz. All rights reserved.</p><p>Made with ❤️ in Sri Lanka</p></div>
+</footer>
+
+<script>
+
+var statusLabel = {
+    pending:'Pending',confirmed:'Confirmed',preparing:'Preparing ⏳',
+    on_the_way:'On the Way 🛵',delivered:'Delivered ✅',cancelled:'Cancelled ❌'
+};
+
+
+function showTab(tab, el) {
+    ['overview','orders','info'].forEach(function(t) {
+        document.getElementById('tab-'+t).style.display = t===tab ? 'block' : 'none';
+    });
+    document.querySelectorAll('.profile-menu a').forEach(function(a) { a.classList.remove('active'); });
+    if (el) el.classList.add('active');
+    if (tab === 'orders') loadAllOrders();
+    return false;
+}
+
+
+function buildOrderRow(o) {
+    var label = statusLabel[o.status] || o.status;
+    var sc    = 's-' + o.status;
+    var date  = new Date(o.created_at).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+    return '<div class="order-item">' +
+        '<img src="img 01.png" onerror="this.src=\'img 14.jpg\'" alt="Order" style="width:54px;height:54px;border-radius:10px;object-fit:cover;">' +
+        '<div class="order-info">' +
+            '<div class="order-name">' + escapeHtml(o.items || 'Order items') + '</div>' +
+            '<div class="order-date">' + date + ' · Order #' + escapeHtml(o.order_code) + '</div>' +
+        '</div>' +
+        '<span class="order-status-badge ' + sc + '">' + label + '</span>' +
+        '<div class="order-price">LKR ' + Number(o.total).toLocaleString() + '</div>' +
+    '</div>';
+}
+
+
+function loadOrders() {
+    fetch('ajax/get_orders.php')
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+            var list = document.getElementById('recent-orders-list');
+            if (!data.success || !data.orders.length) {
+                list.innerHTML = '<p style="color:#9ca3af;font-size:14px;padding:10px 0;">You have not placed any orders yet.</p>';
+                document.getElementById('total-orders').textContent = '0';
+                document.getElementById('total-spent').textContent  = 'LKR 0';
+                return;
+            }
+            
+            var total = 0;
+            data.orders.forEach(function(o) { if (o.status !== 'cancelled') total += parseFloat(o.total); });
+            document.getElementById('total-orders').textContent = data.orders.length;
+            document.getElementById('total-spent').textContent  = 'LKR ' + Math.round(total).toLocaleString();
+            
+            var recent = data.orders.slice(0, 3);
+            list.innerHTML = recent.map(buildOrderRow).join('');
+        })
+        .catch(function() {
+            
+            document.getElementById('recent-orders-list').innerHTML =
+                '<div class="order-item"><img src="img 01.png" onerror="this.src=\'img 14.jpg\'" alt="" style="width:54px;height:54px;border-radius:10px;object-fit:cover;">' +
+                '<div class="order-info"><div class="order-name">Chicken Kottu × 1</div><div class="order-date">Sample Order · #CF5012</div></div>' +
+                '<span class="order-status-badge s-delivered">Delivered ✅</span><div class="order-price">LKR 1,200</div></div>';
+            document.getElementById('total-orders').textContent = '—';
+            document.getElementById('total-spent').textContent  = '—';
+        });
+}
+
+function loadAllOrders() {
+    document.getElementById('all-orders-list').innerHTML = '<div class="orders-loading"><span class="spinner-sm"></span> Loading...</div>';
+    fetch('ajax/get_orders.php')
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+            var list = document.getElementById('all-orders-list');
+            if (!data.success || !data.orders.length) {
+                list.innerHTML = '<p style="color:#9ca3af;font-size:14px;padding:10px 0;">No orders found.</p>';
+                return;
+            }
+            list.innerHTML = data.orders.map(buildOrderRow).join('');
+        })
+        .catch(function() {
+            document.getElementById('all-orders-list').innerHTML = '<p style="color:#9ca3af;font-size:14px;">Could not load orders. Check WAMP server.</p>';
+        });
+}
+
+
+function saveProfile() {
+    var btn = document.getElementById('save-profile-btn');
+    btn.disabled = true; btn.textContent = 'Saving...';
+
+    var formData = new FormData();
+    var fname = document.getElementById('pf-fname').value.trim();
+    var lname = document.getElementById('pf-lname').value.trim();
+    formData.append('full_name', fname + ' ' + lname);
+    formData.append('phone',    document.getElementById('pf-phone').value.trim());
+    formData.append('address',  document.getElementById('pf-address').value.trim());
+    var pw = document.getElementById('pf-password').value;
+    if (pw) formData.append('password', pw);
+
+    fetch('ajax/update_profile.php', { method:'POST', body: formData })
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+            btn.disabled = false; btn.textContent = 'Save Changes';
+            showMsg('profile-msg', (data.success ? '✅ ' : '❌ ') + data.message, data.success);
+            if (data.success) {
+                localStorage.setItem('cf_user_name', fname + ' ' + lname);
+                document.getElementById('p-name').textContent   = fname + ' ' + lname;
+                document.getElementById('p-avatar').textContent = fname.charAt(0).toUpperCase();
+            }
+        })
+        .catch(function() {
+            btn.disabled = false; btn.textContent = 'Save Changes';
+            showMsg('profile-msg', '❌ Connection error. Make sure WAMP is running.', false);
+        });
+}
+
+function showMsg(id, text, isOk) {
+    var el = document.getElementById(id);
+    el.textContent = text; el.className = 'msg-box ' + (isOk ? 'msg-ok' : 'msg-err');
+}
+
+function escapeHtml(str) {
+    var d = document.createElement('div'); d.textContent = str; return d.innerHTML;
+}
+
+
+function doLogout() {
+    localStorage.removeItem('cf_user_logged');
+    localStorage.removeItem('cf_user_name');
+    localStorage.removeItem('cf_user_id');
+    localStorage.removeItem('cf_user_email');
+    fetch('ajax/logout.php').catch(function(){});
+}
+
+
+function initProfile(loginData) {
+    if (loginData.logged_in) {
+        localStorage.setItem('cf_user_logged','1');
+        localStorage.setItem('cf_user_id', loginData.id);
+        localStorage.setItem('cf_user_name', loginData.name);
+        localStorage.setItem('cf_user_email', loginData.email);
+
+        document.getElementById('profile-content').style.display = 'flex';
+        document.getElementById('not-logged').style.display      = 'none';
+
+        var name  = loginData.name || 'User';
+        var email = loginData.email || '';
+        var parts = name.split(' ');
+        document.getElementById('p-name').textContent   = name;
+        document.getElementById('p-email').textContent  = email;
+        document.getElementById('p-avatar').textContent = parts[0].charAt(0).toUpperCase();
+
+        
+        document.getElementById('pf-fname').value   = parts[0] || '';
+        document.getElementById('pf-lname').value   = parts.slice(1).join(' ') || '';
+        document.getElementById('pf-email').value   = email;
+
+        
+        loadOrders();
+    } else {
+        localStorage.removeItem('cf_user_logged');
+        localStorage.removeItem('cf_user_id');
+        localStorage.removeItem('cf_user_name');
+        localStorage.removeItem('cf_user_email');
+        document.getElementById('not-logged').style.display      = 'block';
+        document.getElementById('profile-content').style.display = 'none';
+    }
+}
+
+window.addEventListener('DOMContentLoaded', function() {
+    fetch('ajax/check_session.php')
+        .then(function(res){ return res.json(); })
+        .then(initProfile)
+        .catch(function(){
+            
+            var logged = localStorage.getItem('cf_user_logged');
+            initProfile({
+                logged_in: logged === '1',
+                id: localStorage.getItem('cf_user_id'),
+                name: localStorage.getItem('cf_user_name') || 'User',
+                email: localStorage.getItem('cf_user_email') || ''
+            });
+        });
+});
+</script>
+<script src="cart.js"></script>
+</body>
+</html>

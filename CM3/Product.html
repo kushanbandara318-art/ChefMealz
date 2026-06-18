@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - ChefMealz</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        
+        .category-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 20px 5% 0;
+            border-bottom: 2px solid #e5e7eb;
+            background: #fff;
+            position: sticky;
+            top: 65px;
+            z-index: 50;
+        }
+        .cat-tab {
+            padding: 10px 20px;
+            border-radius: 20px 20px 0 0;
+            border: 2px solid #e5e7eb;
+            border-bottom: none;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            background: #f7f7f7;
+            color: #6b7280;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .cat-tab:hover { background: #fff3ee; color: #FF5200; border-color: #FF5200; }
+        .cat-tab.active { background: #FF5200; color: #fff; border-color: #FF5200; }
+
+        
+        .menu-section {
+            padding: 30px 5% 10px;
+        }
+        .menu-section-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .menu-section-title span.icon { font-size: 26px; }
+        .menu-section-title span.text em {
+            color: #FF5200;
+            font-style: normal;
+        }
+        .menu-section-subtitle {
+            font-size: 13px;
+            color: #6b7280;
+            margin-bottom: 20px;
+        }
+        .sub-section {
+            margin-bottom: 28px;
+        }
+        .sub-section-label {
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #9ca3af;
+            padding: 6px 14px;
+            background: #f7f7f7;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 14px;
+        }
+
+        
+        .menu-section { display: none; }
+        .menu-section.visible { display: block; }
+
+        
+        .menu-section .product-grid {
+            grid-template-columns: repeat(4, 1fr);
+        }
+        @media (max-width: 1100px) {
+            .menu-section .product-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .menu-section .product-grid { grid-template-columns: repeat(2, 1fr); }
+            .category-tabs { top: 60px; }
+        }
+
+        
+        .section-divider {
+            height: 4px;
+            background: linear-gradient(90deg, #FF5200 0%, #fff3ee 100%);
+            margin: 0 5%;
+            border-radius: 2px;
+        }
+
+        .shop-content-full {
+            padding: 0;
+        }
+    </style>
+
+<style>
+
+.comment-section {
+    max-width: 860px;
+    margin: 60px auto 40px;
+    padding: 0 5%;
+}
+.comment-section-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 28px;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.comment-section-title span { color: #FF5200; }
+
+
+.comment-form-box {
+    background: #fff;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 18px;
+    padding: 24px 26px;
+    margin-bottom: 32px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+}
+.comment-form-box h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #111827;
+}
+.comment-name-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.comment-input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #111827;
+    background: #f9fafb;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+    outline: none;
+}
+.comment-input:focus { border-color: #FF5200; background: #fff; }
+.comment-textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #111827;
+    background: #f9fafb;
+    resize: vertical;
+    min-height: 100px;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+    outline: none;
+    margin-bottom: 12px;
+}
+.comment-textarea:focus { border-color: #FF5200; background: #fff; }
+.comment-rating-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: #6b7280;
+    font-weight: 600;
+}
+.star-picker span {
+    font-size: 22px;
+    cursor: pointer;
+    color: #d1d5db;
+    transition: color 0.15s;
+    user-select: none;
+}
+.star-picker span.active, .star-picker span:hover { color: #FF5200; }
+.comment-submit-btn {
+    background: #FF5200;
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    padding: 11px 28px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: background 0.2s, transform 0.1s;
+    box-shadow: 0 3px 12px rgba(255,82,0,0.28);
+}
+.comment-submit-btn:hover { background: #e04800; transform: scale(1.02); }
+
+
+.comment-list { display: flex; flex-direction: column; gap: 16px; }
+.comment-card {
+    background: #fff;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    transition: box-shadow 0.2s;
+}
+.comment-card:hover { box-shadow: 0 6px 20px rgba(255,82,0,0.08); border-color: #ffd5bf; }
+.comment-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+.comment-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: #FF5200;
+    color: #fff;
+    font-weight: 800;
+    font-size: 17px;
+    font-family: 'Poppins', sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+}
+.comment-meta { flex: 1; }
+.comment-author { font-weight: 700; font-size: 14px; color: #111827; }
+.comment-date { font-size: 12px; color: #9ca3af; margin-top: 1px; }
+.comment-stars { color: #FF5200; font-size: 14px; }
+.comment-body { font-size: 14px; color: #4b5563; line-height: 1.75; }
+.comment-helpful {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #9ca3af;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.comment-helpful button {
+    background: none;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    color: #6b7280;
+    transition: all 0.15s;
+}
+.comment-helpful button:hover { border-color: #FF5200; color: #FF5200; }
+.no-comments {
+    text-align: center;
+    padding: 30px;
+    color: #9ca3af;
+    font-size: 14px;
+}
+@media (max-width: 640px) {
+    .comment-name-row { grid-template-columns: 1fr; }
+    .comment-section-title { font-size: 20px; }
+}
+</style>
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <a href="Index.html" class="logo">
+                <img src="logo.jpeg" alt="ChefMealz logo">
+                <span>ChefMealz</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="Index.html">Home</a></li>
+                <li><a href="Product.html">Menu</a></li>
+                <li><a href="About.html">About</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+            </ul>
+            <div class="user-actions">
+                <a href="Login.html">Login</a>
+                <a href="Card.html" class="cart">
+                    <span>Cart</span>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <div class="shop-header">
+            <h1>Our <span>Menu</span></h1>
+            <p>Fresh ingredients, bold flavours — 7 categories, something for everyone</p>
+        </div>
+
+        
+        <div class="category-tabs">
+            <div class="cat-tab active" data-target="all"> All Items</div>
+            <div class="cat-tab" data-target="kottu"> Kottu Roti</div>
+            <div class="cat-tab" data-target="rice"> Rice & Curry</div>
+            <div class="cat-tab" data-target="noodles"> Noodles</div>
+            <div class="cat-tab" data-target="western"> Western & Fast Foods</div>
+            <div class="cat-tab" data-target="shorteats"> Short Eats</div>
+            <div class="cat-tab" data-target="bakery"> Bakery & Desserts</div>
+            <div class="cat-tab" data-target="beverages"> Beverages</div>
+        </div>
+
+        <div class="shop-content-full">
+
+            
+            <div class="menu-section visible" id="sec-kottu">
+                <div class="menu-section"></div>
+                <div style="padding: 30px 5% 10px;">
+                    <div class="menu-section-title">
+                        <span class="icon">🥘</span>
+                        <span class="text"><em>Kottu</em> Roti</span>
+                    </div>
+                    <p class="menu-section-subtitle">Sri Lanka's favourite street food — shredded roti stir-fried to perfection</p>
+                    <div class="product-grid">
+
+                        <div class="product-card" onclick="window.location='Product-detail.html'">
+                            <img src="img 01.png" alt="Chicken Kottu">
+                            <div class="product-info">
+                                <div class="product-tag">Best Seller</div>
+                                <div class="product-rating">★ ★ ★ ★ ★ 4.9 · </div>
+                                <h3 class="product-title">Chicken Kottu</h3>
+                                <p class="product-desc">Shredded roti with tender chicken, egg & aromatic spices.</p>
+                                <div class="product-footer">
+                                    <span class="product-price">LKR 1200</span>
+                                    <button class="add-to-cart">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" onclick="window.location='Product-detail.html'">
+                            <img src="img 02.png" alt="Fish Kottu">
+                            <div class="product-info">
+                                <div class="product-tag">Popular</div>
+                                <div class="product-rating">★ ★ ★ ★ ☆ 4.7 · </div>
+                                <h3 class="product-title">Fish Kottu</h3>
+                                <p class="product-desc">Flaky fish pieces stir-fried with roti, onions & spice blend.</p>
+                                <div class="product-footer">
+                                    <span class="product-price">LKR 1100</span>
+                                    <button class="add-to-cart">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" onclick="window.location='Product-detail.html'">
+                            <img src="img 03.webp" alt="Vegetable Kottu">
+                            <div class="product-info">
+                                <div class="product-tag">Veg</div>
+                                <div class="product-rating">★ ★ ★ ★ ☆ 4.6 · </div>
+                                <h3 class="product-title">Vegetable Kottu</h3>
+                                <p class="product-desc">Garden vegetables & roti stir-fried with Sri Lankan spices.</p>
+                                <div class="product-footer">
+                                    <span class="product-price">LKR 900</span>
+                                    <button class="add-to-cart">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" onclick="window.location='Product-detail.html'">
+                            <img src="img 04.jpg" alt="Egg Kottu">
+                            <div class="product-info">
+                                <div class="product-rating">★ ★ ★ ★ ☆ 4.7 · </div>
+                                <h3 class="product-title">Egg Kottu</h3>
+                                <p class="product-desc">Crispy roti pieces tossed with fluffy egg & savory gravy.</p>
+                                <div class="product-footer">
+                                    <span class="product-price">LKR 1000</span>
+                                    <button class="add-to-cart">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" onclick="window.location='Product-detail.html'">
+                            <img src="img 05.png" alt="Sea Food Kottu">
+                            <div class="product-info">
+                                <div class="product-tag">Premium</div>
+                                <div class="product-rating">★ ★ ★ ★ ★ 4.8 · </div>
+                                <h3 class="product-title">Sea Food Kottu</h3>
+                                <p class="product-desc">Prawns, squid & fish with shredded roti in spiced gravy.</p>
+                                <div class="product-footer">
+                                    <span class="product-price">LKR 1350</span>
+                                    <button class="add-to-cart">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-divider" id="div-kottu"></div>
+
+            
+            <div class="menu-section visible" id="sec-rice">
+                <div style="padding: 30px 5% 10px;">
+                    <div class="menu-section-title">
+                        <span class="icon">🍚</span>
+                        <span class="text">Rice &amp; <em>Curry</em></span>
+                    </div>
+                    <p class="menu-section-subtitle">Classic Sri Lankan rice plates — white, red, biriyani & fried</p>
+
+                    <div class="sub-section">
+                        <div class="sub-section-label">🌾 White Rice</div>
+                        <div class="product-grid">
+                            <div class="product-card" onclick="window.location='Product-detail.html'">
+                                <img src="img 06.png" alt="Chicken Rice">
+                                <div class="product-info">
+                                    <div class="product-tag">Popular</div>
+                                    <div class="product-rating">★ ★ ★ ★ ☆ 4.7 · </div>
+                                    <h3 class="product-title">Chicken Rice</h3>
+                                    <p class="product-desc">White rice with creamy chicken curry & papadam.</p>
+                                    <div class="product-footer"><span class="product-price">LKR 550</span><button class="add-to-cart">+</button></div>
+                                </div>
+                            </div>
+                            <div class="product-card" onclick="window.location='Product-detail.html'">
+                                <img src="img 07.jpg" alt="Fish Rice">
+                                <div class="product-info">
+                                    <div class="product-rating">★ ★ ★ ★ ☆ 4.6 · </div>
+                                    <h3 class="product-title">Fish Rice</h3>
+                                    <p class="product-desc">White rice with spiced fish curry & coconut sambol.</p>
+                                    <div class="product-footer"><span class="product-price">LKR 450</span><button class="add-to-cart">+</button></div>
+                                </div>
+                            </div>
+                            <div class="product-card" onclick="window.location='Product-detail.html'">
+                                <img src="img 08.png" alt="Egg Rice">
+                                <div class="product-info">
+                                    <div class="product-tag">Veg</div>
+                                    <div class="product-rating">★ ★ ★ ★ ☆ 4.5 · </div>
+                                    <h3 class="product-title">Egg Rice</h3>
+                                    <p class="product-desc">White rice with egg curry, dhal & fresh pol sambol.</p>
+                                    <div class="product-footer"><span class="product-price">LKR 400</span><button class="add-to-cart">+</button></div>
+                                </div>
+                            </div>
+                            <div class="product-card" onclick="window.location='Product-detail.html'">
+                                <img src="img 09.webp" alt="Vegetable Rice">
+                                <div class="product-info">
+                                    <div class="product-tag">Healthy</div>
+                                    <div class="product-rating">★ ★ ★ ★ ☆ 4.5 · </div>
+                                    <h3 class="product-title">Vegetable Rice</h3>
+                                    <p class="product-desc">White rice with mixed vegetable curries & lentil soup.</p>
+                                    <div class="product-footer"><span class="product-price">LKR 350</span><button class="add-to-cart">+</button></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sub-section">
+                        <div class="sub-section-label">🌹 Red Rice</div>
+                        <div class="product-grid">
+                            <div class="product-card" onclick="window.location='Product-detail.html'">
+                                <img src="img 10.jpeg" alt="Chicken Red Rice">
+                                <div class="product-info">
+                                    <div class="product-tag">Healthy</div>
+                                    <div class="product-rating">★ ★ ★ ★ ☆ 4.7 · </div>
+                                    <h3 class="product-title">Chicken Rice</h3>
+                                    <p class="product-desc">Nutritious red rice with rich chicken curry & condiments.</p>
+                                    <div class="product-footer"><span class="product-price">LKR 600</span><button class="add-to-cart">+</button></div>
+                                </div>
+                            </div>
+                            <div class="product-card" onclick="window.location='Product-detail.html'">
+                                <img src="img 11.jpg" alt="Fish Red Rice">
+                                <div class="product-info">
+                                    <div class="product-rating">★ ★ ★ ★ ☆ 4.6 · </div>
+                                    <h3 class="product-title">Fish Rice</h3>
+                                    <p class="product-desc">Red rice with tangy fish curry & traditional sides.</p>
+                                    <div class="product-footer"><span class="product-price">LKR 550</span><button class="add-to-cart">+</button></div>
+                                </div>
+                            </div>
+                            <div class="product-card" onclick="window.location='Product-detail.html'">
+                                <img src="img 12.jpeg" alt="Egg Red Rice">
+                                <div class="product-info">
+                                    <div class="product-rating">★ ★ ★ ★ ☆ 4.5 · </div>
+                                    <h3 class="product-title">Egg Rice</h3>
+                                    <p class="product-desc">Red rice with egg curry & wholesome Sri Lankan sides.</p>
+                                    <div class="product-footer"><span class="product-price">LKR 450</span><button class="add-to-cart">+</button></div>
+                                </div>
+                            </div>
+                            <div class="product-card" onclick="window.location='Product-detail.html'">
+                                <img src="img 13.jpg" alt="Vegetable Red Rice">
+                                <div class="product-info">
+                                    <div class="product-tag">Veg</div>
+                                    <div class="product-rating">★ ★ ★ ★ ☆ 4.5 · </div>
+                                    <h3 class="product-title">Vegetable Rice</h3>
+                                    <p class="product-desc">Red rice with assorted vegetable curries & lentils.</p>
+                                    <div class="product-footer"><span class="product-price">LKR 400</span><button class="add-to-cart">+</button></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sub-section">
+                        <div class="sub-section-label">✨ Biriyani</div>
+                        <div class="product-grid">
+                            <div class="product-card" onclick="window.location='Product-detail.html'">
+                                <img src="img 14.jpg" alt="Chicken Biriyani">
+                                <div class="product-info">
+                                    <div class="product-tag">Chef's Pick</div>
+                                    <div class="product-rating">★ ★ ★ ★ ★ 4.9 · </div>
+                                    <h3 class="product-title">Chicken Biriyani</h3>
+                                    <p class="product-desc">Fragrant basmati rice layered with spiced chicken & saffron.</p>
+                                    <div class="product-footer"><span class="product-price">LKR 1250</span><button class="add-to-cart">+</button></div>
+                                </div>
+                            </div>
+                            <div class="product-card" onclick="window.location='Product-detail.html'">
+                                <img src="img 15.jpeg" alt="Mutton Biriyani">
+                                <div class="product-info">
+                                    <div class="product-tag">Premium</div>
+                                    <div class="product-rating">★ ★ ★ ★ ★ 4.9 · </div>
+                                    <h3 class="product-title">Mutton Biriyani</h3>
+                                    <p class="product-desc">Slow-cooked mutton with aromatic basmati & caramelized onions.</p>
+                                    <div class="product-footer"><span class="product-price">LKR 1,500</span><button class="add-to-cart">+</button></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sub-section">
+                        <div class="sub-section-label">🍳 Fried Rice</div>
+                        <div class="product-grid">
+                            <div class="product-card" onclick="window.location='Product-detail.html'">
+                                <img src="img 16.jpg" alt="Chicken Fried Rice">
+                                <div class="product-info">
+                                    <div class="product-tag">Popular</div>
+                                    <div class="product-rating">★ ★ ★ ★ ☆ 4.7 · </div>
+                                    <h3 class="product-title">Chicken Fried Rice</h3>
+                                    <p class="product-desc">Wok-tossed rice with chicken, egg, soy & vegetables.</p>
+                                    <div class="product-footer"><span class="product-price">LKR 1250</span><button class="add-to-cart">+</button></div>
+                                </div>
+                            </div>
+                            <div class="product-card" onclick="window.location='Product-detail.html'">
+                                <img src="img 17.webp" alt="Fish Fried Rice">
+                                <div class="product-info">
+                                    <div class="product-rating">★ ★ ★ ★ ☆ 4.6 · </div>
+                                    <h3 class="product-title">Fish Fried Rice</h3>
+                                    <p class="product-desc">Wok-fried rice with flaky fish, garlic & spring onions.</p>
+                                    <div class="product-footer"><span class="product-price">LKR 1150</span><button class="add-to-cart">+</button></div>
+                                </div>
+                            </div>
+                            <div class="product-card" onclick="window.location='Product-detail.html'">
+                                <img src="img 18.jpg" alt="Egg Fried Rice">
+                                <div class="product-info">
+                                    <div class="product-rating">★ ★ ★ ★ ☆ 4.6 · 1</div>
+                                    <h3 class="product-title">Egg Fried Rice</h3>
+                                    <p class="product-desc">Classic egg fried rice with soy sauce & fresh veggies.</p>
+                                    <div class="product-footer"><span class="product-price">LKR 1000</span><button class="add-to-cart">+</button></div>
+                                </div>
+                            </div>
+                            <div class="product-card" onclick="window.location='Product-detail.html'">
+                                <img src="img 19.jpg" alt="Vegetable Fried Rice">
+                                <div class="product-info">
+                                    <div class="product-tag">Veg</div>
+                                    <div class="product-rating">★ ★ ★ ★ ☆ 4.5 · </div>
+                                    <h3 class="product-title">Vegetable Fried Rice</h3>
+                                    <p class="product-desc">Colourful wok-fried rice with seasonal fresh vegetables.</p>
+                                    <div class="product-footer"><span class="product-price">LKR 900</span><button class="add-to-cart">+</button></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-divider" id="div-rice"></div>
+
+            
+            <div class="menu-section visible" id="sec-noodles">
+                <div style="padding: 30px 5% 10px;">
+                    <div class="menu-section-title">
+                        <span class="icon">🍜</span>
+                        <span class="text"><em>Noodles</em></span>
+                    </div>
+                    <p class="menu-section-subtitle">Asian-inspired noodle bowls packed with bold flavours</p>
+                    <div class="product-grid">
+
+                        <div class="product-card" onclick="window.location='Product-detail.html'">
+                            <img src="img 20.webp" alt="Chicken Noodles">
+                            <div class="product-info">
+                                <div class="product-tag">Popular</div>
+                                <div class="product-rating">★ ★ ★ ★ ☆ 4.7 · </div>
+                                <h3 class="product-title">Chicken Noodles</h3>
+                                <p class="product-desc">Stir-fried noodles with tender chicken strips & soy glaze.</p>
+                                <div class="product-footer"><span class="product-price">LKR 1250</span><button class="add-to-cart">+</button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" onclick="window.location='Product-detail.html'">
+                            <img src="img 21.jpg" alt="Tomato Egg Noodles">
+                            <div class="product-info">
+                                <div class="product-tag">Veg</div>
+                                <div class="product-rating">★ ★ ★ ★ ☆ 4.6 · </div>
+                                <h3 class="product-title">Tomato Egg Noodles</h3>
+                                <p class="product-desc">Classic tomato & egg noodles with silky savoury sauce.</p>
+                                <div class="product-footer"><span class="product-price">LKR 1150</span><button class="add-to-cart">+</button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" onclick="window.location='Product-detail.html'">
+                            <img src="img 22.webp" alt="Korean Spicy Garlic Seafood Noodles">
+                            <div class="product-info">
+                                <div class="product-tag">🔥 Spicy</div>
+                                <div class="product-rating">★ ★ ★ ★ ★ 4.8 · </div>
+                                <h3 class="product-title">Korean Spicy Garlic Seafood Noodles</h3>
+                                <p class="product-desc">Chewy noodles in fiery garlic broth with mixed seafood.</p>
+                                <div class="product-footer"><span class="product-price">LKR 1350</span><button class="add-to-cart">+</button></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-divider" id="div-noodles"></div>
+
+            
+            <div class="menu-section visible" id="sec-western">
+                <div style="padding: 30px 5% 10px;">
+                    <div class="menu-section-title">
+                        <span class="icon">🍔</span>
+                        <span class="text">Western &amp; <em>Fast Foods</em></span>
+                    </div>
+                    <p class="menu-section-subtitle">Pizzas, burgers, fries & sandwiches crafted with quality ingredients</p>
+
+                    <div class="sub-section">
+                        <div class="sub-section-label">🍕 Pizza</div>
+                        <div class="product-grid">
+                            <div class="product-card" onclick="window.location='Product-detail.html'">
+                                <img src="img 23.jpg" alt="Chicken Pizza">
+                                <div class="product-info">
+                                    <div class="product-tag">Best Seller</div>
+                                    <div class="product-rating">★ ★ ★ ★ ★ 4.8 · </div>
+                                    <h3 class="product-title">Chicken Pizza</h3>
+                                    <p class="product-desc">Grilled chicken, mozzarella & herbs on stone-baked base.</p>
+                                    <div class="product-footer"><span class="product-price">LKR2400 </span><button class="add-to-cart">+</button></div>
+                                </div>
+                            </div>
+                            <div class="product-card" onclick="window.location='Product-detail.html'">
+                                <img src="img 24.jpg" alt="Classic Cheese Pizza">
+                                <div class="product-info">
+                                    <div class="product-rating">★ ★ ★ ★ ★ 4.8 · </div>
+                                    <h3 class="product-title">Classic Cheese Pizza</h3>
+                                    <p class="product-desc">Rich tomato sauce with double mozzarella & fresh basil.</p>
+                                    <div class="product-footer"><span class="product-price">LKR 2450</span><button class="add-to-cart">+</button></div>
+                                </div>
+                            </div>
+                            <div class="product-card" onclick="window.location='Product-detail.html'">
+                                <img src="img 25.webp" alt="BBQ Chicken Pizza">
+                                <div class="product-info">
+                                    <div class="product-tag">Chef's Pick</div>
+                                    <div class="product-rating">★ ★ ★ ★ ★ 4.9 · </div>
+                                    <h3 class="product-title">BBQ Chicken Pizza</h3>
+                                    <p class="product-desc">Smoky BBQ sauce, chicken strips, red onion & cheddar.</p>
+                                    <div class="product-footer"><span class="product-price">LKR 2250</span><button class="add-to-cart">+</button></div>
+                                </div>
+                            </div>
+                            <div class="product-card" onclick="window.location='Product-detail.html'">
+                                <img src="img 26.webp" alt="Veggie Pizza">
+                                <div class="product-info">
+                                    <div class="product-tag">Veg</div>
+                                    <div class="product-rating">★ ★ ★ ★ ☆ 4.6 · </div>
+                                    <h3 class="product-title">Veggie Pizza</h3>
+                                    <p class="product-desc">Capsicum, mushrooms, olives & mozzarella on tomato base.</p>
+                                    <div class="product-footer"><span class="product-price">LKR 2100</span><button class="add-to-cart">+</button></div>
+                                </div>
+                            </div>
+                            <div class="product-card" onclick="window.location='Product-detail.html'">
+                                <img src="img 27.jpg" alt="Hawaiian Pizza">
+                                <div class="product-info">
+                                    <div class="product-rating">★ ★ ★ ★ ☆ 4.7 · </div>
+                                    <h3 class="product-title">Hawaiian Pizza</h3>
+                                    <p class="product-desc">Ham, sweet pineapple & melted mozzarella on crispy base.</p>
+                                    <div class="product-footer"><span class="product-price">LKR 2200</span><button class="add-to-cart">+</button></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sub-section">
+                        <div class="sub-section-label">🍔 Burgers</div>
+                        <div class="product-grid">
+                            <div class="product-card" onclick="window.location='Product-detail.html'">
+                                <img src="img 28.jpg" alt="Chicken Burger">
+                                <div class="product-info">
+                                    <div class="product-tag">Popular</div>
+                                    <div class="product-rating">★ ★ ★ ★ ☆ 4.7 · </div>
+                                    <h3 class="product-title">Chicken Burger</h3>
+                                    <p class="product-desc">Crispy chicken fillet with lettuce, tomato & mayo on brioche.</p>
+                                    <div class="product-footer"><span class="product-price">LKR 850</span><button class="add-to-cart">+</button></div>
+                                </div>
+                            </div>
+                            <div class="product-card" onclick="window.location='Product-detail.html'">
+                                <img src="img 29.webp" alt="Classic Cheese Burger">
+                                <div class="product-info">
+                                    <div class="product-tag">Best Seller</div>
+                                    <div class="product-rating">★ ★ ★ ★ ★ 4.9 · </div>
+                                    <h3 class="product-title">Classic Cheese Burger</h3>
+                                    <p class="product-desc">Beef patty, cheddar, pickles & special house sauce.</p>
+                                    <div class="product-footer"><span class="product-price">LKR 950</span><button class="add-to-cart">+</button></div>
+                                </div>
+                            </div>
+                            <div class="product-card" onclick="window.location='Product-detail.html'">
+                                <img src="img 30.webp" alt="Double Patty Burger">
+                                <div class="product-info">
+                                    <div class="product-tag">Premium</div>
+                                    <div class="product-rating">★ ★ ★ ★ ★ 4.8 · </div>
+                                    <h3 class="product-title">Double Patty Burger</h3>
+                                    <p class="product-desc">Two beef patties stacked with double cheese & crispy bacon.</p>
+                                    <div class="product-footer"><span class="product-price">LKR 1,250</span><button class="add-to-cart">+</button></div>
+                                </div>
+                            </div>
+                            <div class="product-card" onclick="window.location='Product-detail.html'">
+                                <img src="img 31.jpg" alt="Veggie Burger">
+                                <div class="product-info">
+                                    <div class="product-tag">Veg</div>
+                                    <div class="product-rating">★ ★ ★ ★ ☆ 4.5 · </div>
+                                    <h3 class="product-title">Veggie Burger</h3>
+                                    <p class="product-desc">Plant-based patty with avocado, tomato & herb aioli.</p>
+                                    <div class="product-footer"><span class="product-price">LKR 820</span><button class="add-to-cart">+</button></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sub-section">
+                        <div class="sub-section-label">🍟 French Fries</div>
+                        <div class="product-grid">
+                            <div class="product-card" onclick="window.location='Product-detail.html'">
+                                <img src="img 32.webp" alt="Perfect Crispy French Fries">
+                                <div class="product-info">
+                                    <div class="product-rating">★ ★ ★ ★ ☆ 4.7 · </div>
+                                    <h3 class="product-title">Perfect Crispy French Fries</h3>
+                                    <p class="product-desc">Golden crispy fries with sea salt & side of ketchup.</p>
+                                    <div class="product-footer"><span class="product-price">LKR 450</span><button class="add-to-cart">+</button></div>
+                                </div>
+                            </div>
+                            <div class="product-card" onclick="window.location='Product-detail.html'">
+                                <img src="img 33.webp" alt="Chicken Loaded Fries">
+                                <div class="product-info">
+                                    <div class="product-tag">Best Seller</div>
+                                    <div class="product-rating">★ ★ ★ ★ ★ 4.8 · </div>
+                                    <h3 class="product-title">Chicken Loaded Fries</h3>
+                                    <p class="product-desc">Fries topped with spiced chicken, sauce & melted cheese.</p>
+                                    <div class="product-footer"><span class="product-price">LKR 850</span><button class="add-to-cart">+</button></div>
+                                </div>
+                            </div>
+                            <div class="product-card" onclick="window.location='Product-detail.html'">
+                                <img src="img 34.jpg" alt="Chill Cheese Fries">
+                                <div class="product-info">
+                                    <div class="product-rating">★ ★ ★ ★ ☆ 4.7 · </div>
+                                    <h3 class="product-title">Chill Cheese Fries</h3>
+                                    <p class="product-desc">Crispy fries smothered in cheese sauce & chilli flakes.</p>
+                                    <div class="product-footer"><span class="product-price">LKR 950</span><button class="add-to-cart">+</button></div>
+                                </div>
+                            </div>
+                            <div class="product-card" onclick="window.location='Product-detail.html'">
+                                <img src="img 35.jpg" alt="Red Hot Chilli Pepper Fries">
+                                <div class="product-info">
+                                    <div class="product-tag">🔥 Hot</div>
+                                    <div class="product-rating">★ ★ ★ ★ ☆ 4.6 · </div>
+                                    <h3 class="product-title">Red Hot Chilli Pepper Fries</h3>
+                                    <p class="product-desc">Spicy seasoned fries with jalapeños & hot pepper sauce.</p>
+                                    <div class="product-footer"><span class="product-price">LKR 700</span><button class="add-to-cart">+</button></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sub-section">
+                        <div class="sub-section-label">🥪 Sandwich</div>
+                        <div class="product-grid">
+                            <div class="product-card" onclick="window.location='Product-detail.html'">
+                                <img src="img 36.jpg" alt="Chicken Mayo Sandwich">
+                                <div class="product-info">
+                                    <div class="product-tag">Popular</div>
+                                    <div class="product-rating">★ ★ ★ ★ ☆ 4.7 · </div>
+                                    <h3 class="product-title">Chicken Mayo Sandwich</h3>
+                                    <p class="product-desc">Shredded chicken, creamy mayo & crisp lettuce on toast.</p>
+                                    <div class="product-footer"><span class="product-price">LKR 550</span><button class="add-to-cart">+</button></div>
+                                </div>
+                            </div>
+                            <div class="product-card" onclick="window.location='Product-detail.html'">
+                                <img src="img 37.jpg" alt="Grilled Cheese Sandwich">
+                                <div class="product-info">
+                                    <div class="product-rating">★ ★ ★ ★ ☆ 4.6 · </div>
+                                    <h3 class="product-title">Grilled Cheese Sandwich</h3>
+                                    <p class="product-desc">Buttery golden bread with oozy melted cheese filling.</p>
+                                    <div class="product-footer"><span class="product-price">LKR 600</span><button class="add-to-cart">+</button></div>
+                                </div>
+                            </div>
+                            <div class="product-card" onclick="window.location='Product-detail.html'">
+                                <img src="img 38.webp" alt="Egg Sandwich">
+                                <div class="product-info">
+                                    <div class="product-tag">Veg</div>
+                                    <div class="product-rating">★ ★ ★ ★ ☆ 4.5 · </div>
+                                    <h3 class="product-title">Egg Sandwich</h3>
+                                    <p class="product-desc">Fluffy scrambled egg with herbs on soft white bread.</p>
+                                    <div class="product-footer"><span class="product-price">LKR 440</span><button class="add-to-cart">+</button></div>
+                                </div>
+                            </div>
+                            <div class="product-card" onclick="window.location='Product-detail.html'">
+                                <img src="img 39.jpg" alt="Rainbow Veggie Sandwich">
+                                <div class="product-info">
+                                    <div class="product-tag">Healthy</div>
+                                    <div class="product-rating">★ ★ ★ ★ ☆ 4.6 · </div>
+                                    <h3 class="product-title">Rainbow Veggie Sandwich</h3>
+                                    <p class="product-desc">Fresh colourful veggies with hummus on multigrain bread.</p>
+                                    <div class="product-footer"><span class="product-price">LKR 500</span><button class="add-to-cart">+</button></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-divider" id="div-western"></div>
+
+            
+            <div class="menu-section visible" id="sec-shorteats">
+                <div style="padding: 30px 5% 10px;">
+                    <div class="menu-section-title">
+                        <span class="icon">🥐</span>
+                        <span class="text"><em>Short Eats</em></span>
+                    </div>
+                    <p class="menu-section-subtitle">Bite-sized Sri Lankan snacks perfect for any time of day</p>
+                    <div class="product-grid">
+
+                        <div class="product-card" onclick="window.location='Product-detail.html'">
+                            <img src="img 40.jpg" alt="Chinese Rolls">
+                            <div class="product-info">
+                                <div class="product-tag">Popular</div>
+                                <div class="product-rating">★ ★ ★ ★ ☆ 4.7 · </div>
+                                <h3 class="product-title">Chinese Rolls</h3>
+                                <p class="product-desc">Crispy rolls stuffed with spiced mixed vegetables & glass noodles.</p>
+                                <div class="product-footer"><span class="product-price">LKR 120</span><button class="add-to-cart">+</button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" onclick="window.location='Product-detail.html'">
+                            <img src="img 41.jpg" alt="Egg Rolls">
+                            <div class="product-info">
+                                <div class="product-rating">★ ★ ★ ★ ☆ 4.6 · </div>
+                                <h3 class="product-title">Egg Rolls</h3>
+                                <p class="product-desc">Golden crispy pastry rolls filled with spiced egg mixture.</p>
+                                <div class="product-footer"><span class="product-price">LKR 100</span><button class="add-to-cart">+</button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" onclick="window.location='Product-detail.html'">
+                            <img src="img 42.jpg" alt="Chicken Rolls">
+                            <div class="product-info">
+                                <div class="product-tag">Best Seller</div>
+                                <div class="product-rating">★ ★ ★ ★ ★ 4.8 · </div>
+                                <h3 class="product-title">Chicken Rolls</h3>
+                                <p class="product-desc">Flaky pastry rolls packed with flavourful spiced chicken filling.</p>
+                                <div class="product-footer"><span class="product-price">LKR 130</span><button class="add-to-cart">+</button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" onclick="window.location='Product-detail.html'">
+                            <img src="img 43.jpg" alt="Sausage Rolls">
+                            <div class="product-info">
+                                <div class="product-rating">★ ★ ★ ★ ☆ 4.6 · </div>
+                                <h3 class="product-title">Sausage Rolls</h3>
+                                <p class="product-desc">Buttery pastry wrapped around seasoned pork sausage.</p>
+                                <div class="product-footer"><span class="product-price">LKR 140</span><button class="add-to-cart">+</button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" onclick="window.location='Product-detail.html'">
+                            <img src="img 44.jpg" alt="Samosa">
+                            <div class="product-info">
+                                <div class="product-tag">Veg</div>
+                                <div class="product-rating">★ ★ ★ ★ ☆ 4.7 · 1</div>
+                                <h3 class="product-title">Samosa</h3>
+                                <p class="product-desc">Crispy triangles filled with spiced potatoes & peas.</p>
+                                <div class="product-footer"><span class="product-price">LKR 90</span><button class="add-to-cart">+</button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" onclick="window.location='Product-detail.html'">
+                            <img src="img 45.jpg" alt="Fish Buns">
+                            <div class="product-info">
+                                <div class="product-rating">★ ★ ★ ★ ☆ 4.6 · </div>
+                                <h3 class="product-title">Fish Buns</h3>
+                                <p class="product-desc">Soft baked buns filled with spiced Sri Lankan fish mixture.</p>
+                                <div class="product-footer"><span class="product-price">LKR 110</span><button class="add-to-cart">+</button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" onclick="window.location='Product-detail.html'">
+                            <img src="img 46.jpg" alt="Vadai">
+                            <div class="product-info">
+                                <div class="product-tag">Local Fav</div>
+                                <div class="product-rating">★ ★ ★ ★ ★ 4.8 · </div>
+                                <h3 class="product-title">Vadai</h3>
+                                <p class="product-desc">Deep-fried lentil fritters — crispy outside, soft inside.</p>
+                                <div class="product-footer"><span class="product-price">LKR 80</span><button class="add-to-cart">+</button></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-divider" id="div-shorteats"></div>
+
+            
+            <div class="menu-section visible" id="sec-bakery">
+                <div style="padding: 30px 5% 10px;">
+                    <div class="menu-section-title">
+                        <span class="icon">🍰</span>
+                        <span class="text">Bakery &amp; <em>Desserts</em></span>
+                    </div>
+                    <p class="menu-section-subtitle">Sweet endings & baked treats — traditional & modern favourites</p>
+                    <div class="product-grid">
+
+                        <div class="product-card" onclick="window.location='Product-detail.html'">
+                            <img src="img 47.jpg" alt="Butter Cake">
+                            <div class="product-info">
+                                <div class="product-tag">Classic</div>
+                                <div class="product-rating">★ ★ ★ ★ ☆ 4.6 · </div>
+                                <h3 class="product-title">Butter Cake</h3>
+                                <p class="product-desc">Classic Sri Lankan butter cake — light, fluffy & golden.</p>
+                                <div class="product-footer"><span class="product-price">LKR 180</span><button class="add-to-cart">+</button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" onclick="window.location='Product-detail.html'">
+                            <img src="img 48.jpg" alt="Chocolate Lava Cake">
+                            <div class="product-info">
+                                <div class="product-tag">Chef's Pick</div>
+                                <div class="product-rating">★ ★ ★ ★ ★ 4.9 · </div>
+                                <h3 class="product-title">Chocolate Lava Cake</h3>
+                                <p class="product-desc">Warm chocolate cake with gooey molten centre & cream.</p>
+                                <div class="product-footer"><span class="product-price">LKR 380</span><button class="add-to-cart">+</button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" onclick="window.location='Product-detail.html'">
+                            <img src="img 49.jpg" alt="Chocolate Gelato">
+                            <div class="product-info">
+                                <div class="product-tag">Popular</div>
+                                <div class="product-rating">★ ★ ★ ★ ★ 4.8 · </div>
+                                <h3 class="product-title">Chocolate Gelato</h3>
+                                <p class="product-desc">Rich Italian-style chocolate gelato, dense & velvety smooth.</p>
+                                <div class="product-footer"><span class="product-price">LKR 320</span><button class="add-to-cart">+</button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" onclick="window.location='Product-detail.html'">
+                            <img src="img 50.jpg" alt="Watalappan">
+                            <div class="product-info">
+                                <div class="product-tag">Local Fav</div>
+                                <div class="product-rating">★ ★ ★ ★ ★ 4.9 · </div>
+                                <h3 class="product-title">Watalappan</h3>
+                                <p class="product-desc">Traditional Sri Lankan coconut custard with jaggery & cashews.</p>
+                                <div class="product-footer"><span class="product-price">LKR 280</span><button class="add-to-cart">+</button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" onclick="window.location='Product-detail.html'">
+                            <img src="img 51.jpg" alt="Kiri Pani">
+                            <div class="product-info">
+                                <div class="product-tag">Local Fav</div>
+                                <div class="product-rating">★ ★ ★ ★ ★ 4.8 · </div>
+                                <h3 class="product-title">Kiri Pani</h3>
+                                <p class="product-desc">Creamy buffalo curd drizzled with golden kithul treacle.</p>
+                                <div class="product-footer"><span class="product-price">LKR 250</span><button class="add-to-cart">+</button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" onclick="window.location='Product-detail.html'">
+                            <img src="img 52.jpg" alt="Kavum">
+                            <div class="product-info">
+                                <div class="product-tag">Traditional</div>
+                                <div class="product-rating">★ ★ ★ ★ ☆ 4.7 · </div>
+                                <h3 class="product-title">Kavum</h3>
+                                <p class="product-desc">Traditional Sri Lankan oil cake made with rice flour & treacle.</p>
+                                <div class="product-footer"><span class="product-price">LKR 80</span><button class="add-to-cart">+</button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" onclick="window.location='Product-detail.html'">
+                            <img src="img 53.jpg" alt="Kokis">
+                            <div class="product-info">
+                                <div class="product-tag">Traditional</div>
+                                <div class="product-rating">★ ★ ★ ★ ☆ 4.7 · </div>
+                                <h3 class="product-title">Kokis</h3>
+                                <p class="product-desc">Crunchy coral-shaped fried delicacy made from rice flour.</p>
+                                <div class="product-footer"><span class="product-price">LKR 70</span><button class="add-to-cart">+</button></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-divider" id="div-bakery"></div>
+
+            
+            <div class="menu-section visible" id="sec-beverages">
+                <div style="padding: 30px 5% 40px;">
+                    <div class="menu-section-title">
+                        <span class="icon">🥤</span>
+                        <span class="text"><em>Beverages</em></span>
+                    </div>
+                    <p class="menu-section-subtitle">Refreshing drinks — fresh juices, milkshakes & hot beverages</p>
+                    <div class="product-grid">
+
+                        <div class="product-card" onclick="window.location='Product-detail.html'">
+                            <img src="img 54.jpg" alt="Fresh Orange Juice">
+                            <div class="product-info">
+                                <div class="product-tag">Fresh</div>
+                                <div class="product-rating">★ ★ ★ ★ ★ 4.8 · </div>
+                                <h3 class="product-title">Fresh Orange Juice</h3>
+                                <p class="product-desc">Freshly squeezed oranges — pure, natural & refreshing.</p>
+                                <div class="product-footer"><span class="product-price">LKR 280</span><button class="add-to-cart">+</button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" onclick="window.location='Product-detail.html'">
+                            <img src="img 55.jpg" alt="Mango Juice">
+                            <div class="product-info">
+                                <div class="product-tag">Seasonal</div>
+                                <div class="product-rating">★ ★ ★ ★ ★ 4.9 · </div>
+                                <h3 class="product-title">Mango Juice</h3>
+                                <p class="product-desc">Sweet tropical mango blended fresh without added sugar.</p>
+                                <div class="product-footer"><span class="product-price">LKR 300</span><button class="add-to-cart">+</button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" onclick="window.location='Product-detail.html'">
+                            <img src="img 56.jpg" alt="Chocolate Milkshake">
+                            <div class="product-info">
+                                <div class="product-tag">Popular</div>
+                                <div class="product-rating">★ ★ ★ ★ ★ 4.8 · </div>
+                                <h3 class="product-title">Chocolate Milkshake</h3>
+                                <p class="product-desc">Thick creamy chocolate shake with whipped cream topping.</p>
+                                <div class="product-footer"><span class="product-price">LKR 380</span><button class="add-to-cart">+</button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" onclick="window.location='Product-detail.html'">
+                            <img src="img 57.jpg" alt="Strawberry Milkshake">
+                            <div class="product-info">
+                                <div class="product-rating">★ ★ ★ ★ ☆ 4.7 · </div>
+                                <h3 class="product-title">Strawberry Milkshake</h3>
+                                <p class="product-desc">Blended fresh strawberries with milk & vanilla ice cream.</p>
+                                <div class="product-footer"><span class="product-price">LKR 420</span><button class="add-to-cart">+</button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" onclick="window.location='Product-detail.html'">
+                            <img src="img 58.jpg" alt="Milk Tea">
+                            <div class="product-info">
+                                <div class="product-tag">Classic</div>
+                                <div class="product-rating">★ ★ ★ ★ ★ 4.9 · </div>
+                                <h3 class="product-title">Milk Tea</h3>
+                                <p class="product-desc">Strong Ceylon tea brewed with creamy fresh milk.</p>
+                                <div class="product-footer"><span class="product-price">LKR 180</span><button class="add-to-cart">+</button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" onclick="window.location='Product-detail.html'">
+                            <img src="img 59.jpg" alt="Cappuccino">
+                            <div class="product-info">
+                                <div class="product-rating">★ ★ ★ ★ ★ 4.8 · </div>
+                                <h3 class="product-title">Cappuccino</h3>
+                                <p class="product-desc">Espresso with steamed milk foam & dusted cocoa powder.</p>
+                                <div class="product-footer"><span class="product-price">LKR 320</span><button class="add-to-cart">+</button></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="footer-cotent">
+            <div class="footer-section">
+                <div class="footer-logo">ChefMealz</div>
+                <p>Delivering happiness to your doorstep. Fast, fresh, always delicious.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="Index.html">Home</a></li>
+                    <li><a href="Product.html">Menu</a></li>
+                    <li><a href="About.html">About Us</a></li>
+                    <li><a href="Contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="terms.html">Terms of Service</a></li>
+                    <li><a href="Privacy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li>Email: add key</li>
+                    <li>Phone: add key</li>
+                    <li>Address: add key</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 ChefMealz. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const tabs = document.querySelectorAll('.cat-tab');
+        const sectionMap = {
+            'kottu':     ['sec-kottu',  'div-kottu'],
+            'rice':      ['sec-rice',   'div-rice'],
+            'noodles':   ['sec-noodles','div-noodles'],
+            'western':   ['sec-western','div-western'],
+            'shorteats': ['sec-shorteats','div-shorteats'],
+            'bakery':    ['sec-bakery', 'div-bakery'],
+            'beverages': ['sec-beverages', null],
+        };
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                const target = tab.dataset.target;
+
+                if (target === 'all') {
+                    
+                    document.querySelectorAll('.menu-section').forEach(s => s.classList.add('visible'));
+                    document.querySelectorAll('.section-divider').forEach(d => d.style.display = '');
+                } else {
+                    
+                    document.querySelectorAll('.menu-section').forEach(s => s.classList.remove('visible'));
+                    document.querySelectorAll('.section-divider').forEach(d => d.style.display = 'none');
+
+                    
+                    const ids = sectionMap[target];
+                    if (ids) {
+                        const sec = document.getElementById(ids[0]);
+                        if (sec) sec.classList.add('visible');
+                    }
+                }
+
+                
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+
+
+<script>
+
+function getCart(){ return JSON.parse(localStorage.getItem('cf_cart')||'[]'); }
+function saveCart(c){ localStorage.setItem('cf_cart', JSON.stringify(c)); }
+
+function updateCartCount(){
+    var cart = getCart();
+    var n = cart.reduce(function(s,i){ return s+i.qty; }, 0);
+    document.querySelectorAll('.cart-count').forEach(function(el){ el.textContent = n; });
+}
+
+window.addEventListener('DOMContentLoaded', function(){
+    updateCartCount();
+    document.querySelectorAll('.add-to-cart').forEach(function(btn){
+        btn.addEventListener('click', function(e){
+            e.stopPropagation();
+            var card = btn.closest('.product-card');
+            if (!card) return;
+            var name  = card.querySelector('.product-title') ? card.querySelector('.product-title').textContent.trim() : 'Item';
+            var ptext = card.querySelector('.product-price') ? card.querySelector('.product-price').textContent.replace(/[^0-9]/g,'') : '0';
+            var price = parseInt(ptext) || 0;
+            var imgEl = card.querySelector('img');
+            var img   = imgEl ? imgEl.getAttribute('src') : '';
+
+            var cart = getCart();
+            var ex = cart.find(function(i){ return i.name === name; });
+            if(ex){ ex.qty += 1; } else { cart.push({name:name, price:price, image:img, qty:1}); }
+            saveCart(cart);
+            updateCartCount();
+
+            var orig = btn.textContent;
+            btn.textContent = '✓';
+            btn.style.background = '#22c55e';
+            btn.style.color = '#fff';
+            setTimeout(function(){ btn.textContent = orig; btn.style.background = ''; btn.style.color = ''; }, 1000);
+        });
+    });
+});
+</script>
+
+</body>
+</html>
